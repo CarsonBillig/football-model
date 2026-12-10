@@ -1,11 +1,11 @@
 homeTeam,awayTeam,predicted,side,sideLine,homeScore,awayScore,margin,atsWin,valueBet,winnerPick,winnerProb,winnerResult,totalPick,totalResult,modelOnlyPredicted,modelOnlySide,modelOnlyLine,modelOnlyAtsWin,mlConfidence,spreadConfidence,totalConfidence,modelOnlyMlTested,modelOnlySpreadTested,modelOnlyTotalTested,closingLineValue,kickoff
-Liberty,Jacksonville State,13.46,Jacksonville State,13.5,,,,,,Liberty,82.3,,Under 51.5,,11.34,Jacksonville State,13.5,,82.3,50.3,50.8,82.3,50.5,51.1,,2026-12-04 23:00:00+00:00
-Georgia Southern,Louisiana Tech,1.94,Georgia Southern,-2.5,,,,,,Georgia Southern,56.1,,Under 52.5,,3.9,Georgia Southern,-2.5,,56.1,50.3,50.7,56.3,50.5,50.5,,2026-12-05 00:00:00+00:00
-Utah,Texas Tech,2.0,Utah,-2.5,,,,,,Utah,56.3,,Under 61.5,,5.05,Utah,-2.5,,56.3,50.5,52.0,56.7,50.8,51.6,,2026-12-05 01:00:00+00:00
-Boise State,San Diego State,16.01,San Diego State,16.5,,,,,,Boise State,86.4,,Under 57.5,,14.5,San Diego State,16.5,,86.4,50.2,50.2,86.7,50.5,48.4,,2026-12-05 01:00:00+00:00
-New Mexico,North Dakota State,8.29,New Mexico,-7.0,,,,,,New Mexico,71.9,,Over 39.5,,9.72,New Mexico,-7.0,,71.9,50.2,50.3,72.3,50.5,48.8,,2026-12-05 02:00:00+00:00
-Miami,Wake Forest,4.28,Wake Forest,3.5,,,,,,Miami,62.2,,Over 57.5,,1.79,Wake Forest,3.5,,62.2,50.4,50.5,59.1,50.5,49.2,,2026-12-05 17:00:00+00:00
-Buffalo,Toledo,-9.21,Buffalo,7.5,,,,,,Toledo,72.5,,Under 48.5,,-7.04,Buffalo,7.5,,72.5,50.3,51.1,71.7,50.5,51.5,,2026-12-05 17:00:00+00:00
-Georgia,Texas,10.6,Georgia,-9.5,,,,,,Georgia,76.9,,Over 44.5,,11.89,Georgia,-9.5,,76.9,50.2,50.4,77.4,50.5,49.1,,2026-12-05 21:00:00+00:00
-UTSA,North Texas,8.88,North Texas,7.5,,,,,,UTSA,73.2,,Over 54.5,,1.13,North Texas,7.5,,73.2,51.2,53.8,70.2,51.3,52.0,,2026-12-06 01:00:00+00:00
-UCLA,Indiana,-13.73,UCLA,14.0,,,,,,Indiana,81.7,,Over 38.5,,-4.41,UCLA,14.0,,81.7,51.5,50.9,82.2,51.3,51.4,,2026-12-06 01:00:00+00:00
+Liberty,Jacksonville State,13.46,Jacksonville State,13.5,17.0,20.0,-3.0,Win,,Liberty,82.3,Loss,Under 51.5,Win,11.34,Jacksonville State,13.5,Win,82.3,50.3,50.8,82.3,50.5,51.1,-0.0,2026-12-04 23:00:00+00:00
+Georgia Southern,Louisiana Tech,1.94,Georgia Southern,-2.5,41.0,17.0,24.0,Win,,Georgia Southern,56.1,Win,Under 52.5,Loss,3.9,Georgia Southern,-2.5,Win,56.1,50.3,50.7,56.3,50.5,50.5,1.0,2026-12-05 00:00:00+00:00
+Utah,Texas Tech,2.0,Utah,-2.5,34.0,33.0,1.0,Loss,,Utah,56.3,Win,Under 61.5,Loss,5.05,Utah,-2.5,Loss,56.3,50.5,52.0,56.7,50.8,51.6,-1.0,2026-12-05 01:00:00+00:00
+Boise State,San Diego State,16.01,San Diego State,16.5,28.0,17.0,11.0,Win,,Boise State,86.4,Win,Under 57.5,Win,14.5,San Diego State,16.5,Win,86.4,50.2,50.2,86.7,50.5,48.4,-1.0,2026-12-05 01:00:00+00:00
+New Mexico,North Dakota State,8.29,New Mexico,-7.0,30.0,27.0,3.0,Loss,,New Mexico,71.9,Win,Over 39.5,Win,9.72,New Mexico,-7.0,Loss,71.9,50.2,50.3,72.3,50.5,48.8,2.5,2026-12-05 02:00:00+00:00
+Miami,Wake Forest,4.28,Wake Forest,3.5,31.0,34.0,-3.0,Win,,Miami,62.2,Loss,Over 57.5,Win,1.79,Wake Forest,3.5,Win,62.2,50.4,50.5,59.1,50.5,49.2,0.5,2026-12-05 17:00:00+00:00
+Buffalo,Toledo,-9.21,Buffalo,7.5,16.0,17.0,-1.0,Win,,Toledo,72.5,Win,Under 48.5,Win,-7.04,Buffalo,7.5,Win,72.5,50.3,51.1,71.7,50.5,51.5,-1.0,2026-12-05 17:00:00+00:00
+Georgia,Texas,10.6,Georgia,-9.5,34.0,17.0,17.0,Win,,Georgia,76.9,Win,Over 44.5,Win,11.89,Georgia,-9.5,Win,76.9,50.2,50.4,77.4,50.5,49.1,-2.0,2026-12-05 21:00:00+00:00
+UTSA,North Texas,8.88,North Texas,7.5,39.0,38.0,1.0,Win,,UTSA,73.2,Win,Over 54.5,Win,1.13,North Texas,7.5,Win,73.2,51.2,53.8,70.2,51.3,52.0,3.0,2026-12-06 01:00:00+00:00
+UCLA,Indiana,-13.73,UCLA,14.0,31.0,21.0,10.0,Win,,Indiana,81.7,Loss,Over 38.5,Win,-4.41,UCLA,14.0,Win,81.7,51.5,50.9,82.2,51.3,51.4,28.0,2026-12-06 01:00:00+00:00

@@ -87,6 +87,15 @@
   "file": "cfb_2026_week_14.csv",
   "tab": "College 2026 Wk 14",
   "games": 10,
+  "graded": 10
+ },
+ {
+  "sport": "College",
+  "season": 2026,
+  "week": 15,
+  "file": "cfb_2026_week_15.csv",
+  "tab": "College 2026 Wk 15",
+  "games": 1,
   "graded": 0
  },
  {
@@ -177,6 +186,15 @@
   "file": "nfl_2026_week_13.csv",
   "tab": "NFL 2026 Wk 13",
   "games": 14,
+  "graded": 14
+ },
+ {
+  "sport": "NFL",
+  "season": 2026,
+  "week": 14,
+  "file": "nfl_2026_week_14.csv",
+  "tab": "NFL 2026 Wk 14",
+  "games": 15,
   "graded": 0
  }
 ]
