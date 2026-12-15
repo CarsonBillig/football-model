@@ -709,7 +709,7 @@ def spotlight(wk: pd.DataFrame) -> str:
     return f'<section class="spots">{both(cards(""), cards("mo_"))}</section>'
 
 
-def history_html(led: pd.DataFrame) -> str:
+def history_html(led: pd.DataFrame, title: str | None = None) -> str:
     g = led[led["su_out"].notna()].copy()
     if g.empty:
         return ('<div class="empty"><b>No graded picks yet.</b><p>Every game is logged before kickoff. After the games, run the '
@@ -738,7 +738,7 @@ def history_html(led: pd.DataFrame) -> str:
                     f"Winners {rec(s['mo_su'])} · Spread {rec(s['mo_ats'])} · Totals {rec(s['mo_tot'])}")
         out.append(f"""
 <section class="wk">
-  <header><h3>Week {int(week)} <span>{int(season)}</span></h3><p>{summ}</p></header>
+  <header><h3>{title or f"Week {int(week)}"} <span>{int(season)}</span></h3><p>{summ}</p></header>
   <div class="scroll"><table>
     <thead><tr><th>Game</th><th>Final</th><th>Winner</th><th>Spread</th><th>Total</th><th title="closing line value, points">CLV</th></tr></thead>
     <tbody>{''.join(rows)}</tbody></table></div>
@@ -797,14 +797,30 @@ SPORTS = {
 }
 
 
+BOWL_NOTE = ('<div class="empty"><b>Bowls and playoff: not tested well enough to bet.</b><p>In the last two bowl seasons the model did '
+             'about a point worse against the sportsbook line than it does in the regular season, so no value bets are flagged here. '
+             'These picks are tracked on their own and are not in the live record above. Bowls so far: {}.</p></div>')
+
+
 def section(sport: str, cfg: dict) -> str | None:
     cur = cfg["out"] / "current.json"
     if not cur.exists():
         return None
     c = json.loads(cur.read_text())
     season, week = c["season"], c["week"]
-    wk = load_week(season, week, cfg["out"], cfg["ledger"])
+    bowls = sport == "cfb" and week > 20               # bowls and playoff: labeled, with their own record
+    wk = load_week(season, week, cfg["out"], ledger.BOWL_LEDGER if bowls else cfg["ledger"])
     led = ledger.load(cfg["ledger"])
+    history, n_hist, bowl_note = history_html(led), int(led["su_out"].notna().sum()), ""
+    if sport == "cfb":
+        bl = ledger.load(ledger.BOWL_LEDGER)
+        n_bowl = int(bl["su_out"].notna().sum())
+        if n_bowl:
+            history, n_hist = history_html(bl, "Bowls, not in the record") + history, n_hist + n_bowl
+        if bowls:
+            b = grade.summary(bl)
+            bowl_note = BOWL_NOTE.format(both(f"Winners {rec(b['su'])}, spread {rec(b['ats'])}, totals {rec(b['tot'])}",
+                                              f"Winners {rec(b['mo_su'])}, spread {rec(b['mo_ats'])}, totals {rec(b['mo_tot'])}"))
     live = grade.summary(led if not led.empty else pd.DataFrame(columns=ledger.COLUMNS))
     meta = json.loads((cfg["out"] / "model_meta.json").read_text())
     bt = meta.get("backtest_records", {})
@@ -830,11 +846,12 @@ def section(sport: str, cfg: dict) -> str | None:
     n_top = int(sum(_has(r.get("home_rank")) or _has(r.get("away_rank")) for _, r in wk.iterrows()))
     top_tab = f'<button data-t="top" aria-pressed="false">Top 25<sup>{n_top}</sup></button>' if n_top else ""
     return SECTION.substitute(
-        sport=sport, label=cfg["label"], season=season, week=week, span=span, n_games=len(wk), n_value=n_value, top_tab=top_tab,
+        sport=sport, label=cfg["label"], season=season, title="Bowl <em>season</em>" if bowls else f"Week <em>{week}</em>",
+        bowl_note=bowl_note, span=span, n_games=len(wk), n_value=n_value, top_tab=top_tab,
         updated=datetime.now(ET).strftime(F("%a %b %-d, %-I:%M %p ET")), trained=escape(meta.get("trained_through", "")),
-        ribbon=ribbons(live, bt, meta), spotlight=spotlight(wk), rows="".join(rows), history=history_html(led),
+        ribbon=ribbons(live, bt, meta), spotlight=spotlight(wk), rows="".join(rows), history=history,
         props_tab=props_tab, props_hist=props_hist,
-        n_hist=int(led["su_out"].notna().sum()) if not led.empty else 0, beta=f"{meta.get('beta_margin', 0.0):.0%}",
+        n_hist=n_hist, beta=f"{meta.get('beta_margin', 0.0):.0%}",
         bt_ats=(lambda r: f"{r['win_pct'] * 100:.1f}%" if r else "—")(bt.get("ats")),
         bt_mo_ats=(lambda r: f"{r['win_pct'] * 100:.1f}%" if r else "—")(bt.get("mo_ats")),
         model_text=cfg["model"], keynum_text=cfg["keynum"], market_text=cfg["market"])
@@ -860,12 +877,13 @@ def build(*_ignored) -> Path:
 
 SECTION = Template(r"""<div class="sport" data-sport="$sport">
 <section class="mast">
-  <h1><small class="lg-label">$label</small>Week <em>$week</em></h1>
+  <h1><small class="lg-label">$label</small>$title</h1>
   <div class="kick"><span>$season season · $span · $n_games games</span>
     <span class="count">—</span><span class="countlbl">until next kickoff</span>
     <span>Updated $updated · trained through $trained</span></div>
 </section>
 $ribbon
+$bowl_note
 $spotlight
 <nav class="tabs">
   <button data-t="all" aria-pressed="true">All games<sup>$n_games</sup></button>

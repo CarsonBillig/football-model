@@ -42,6 +42,7 @@ EARLY = {"early_logged_at": "logged_at", "early_spread": "spread", "early_ats_pi
 
 
 CFB_LEDGER = Path("output/cfb/ledger.csv")
+BOWL_LEDGER = Path("output/cfb/bowl_ledger.csv")      # bowls and playoff: kept out of the regular record and out of training
 
 
 def load(path: Path | None = None) -> pd.DataFrame:

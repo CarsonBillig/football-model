@@ -42,7 +42,8 @@ Every change, test and answer is judged by that.
 ## Where things are
 
 - **This folder (`nfl_model_v2`):** NFL and college. Weekly run: `run_weekly.bat` -> `update_model.py`. Backtests:
-  `backtest.py` (NFL) and `cfb_model.py` (college). Pick history: `output/ledger.csv` and `output/cfb/ledger.csv`.
+  `backtest.py` (NFL) and `cfb_model.py` (college). Pick history: `output/ledger.csv` and `output/cfb/ledger.csv`
+  (bowls and playoff, kept separate: `output/cfb/bowl_ledger.csv`).
 - **`../nhl_model`:** NHL. Daily run: `run_daily.bat` -> `nhl_predict.py`. Backtest: `nhl_backtest.py`.
 
 ## Coding guidelines

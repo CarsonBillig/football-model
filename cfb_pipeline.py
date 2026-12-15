@@ -88,14 +88,19 @@ def _records(games: pd.DataFrame, season: int) -> dict:
 def _extras(season: int, week: int) -> tuple[dict, dict]:
     """TV networks by game id and AP ranks by team (2 API calls; failures just leave them blank)."""
     tv, ranks = {}, {}
+    bowls = week > 20
     try:
-        for m in cfb_client.get("/games/media", year=season, week=week, seasonType="regular"):
+        for m in cfb_client.get("/games/media", year=season, week=None if bowls else week,
+                                seasonType="postseason" if bowls else "regular"):
             tv.setdefault(m["id"], []).append(m.get("outlet"))
     except Exception:
         pass
     try:
-        polls = cfb_client.get("/rankings", year=season, week=week, seasonType="regular") or \
-                cfb_client.get("/rankings", year=season, week=week - 1, seasonType="regular")
+        if bowls:                                                         # the last poll before the bowls
+            polls = sorted(cfb_client.get("/rankings", year=season, seasonType="regular"), key=lambda p: p["week"])
+        else:
+            polls = cfb_client.get("/rankings", year=season, week=week, seasonType="regular") or \
+                    cfb_client.get("/rankings", year=season, week=week - 1, seasonType="regular")
         for wk in polls[-1:]:
             for p in wk.get("polls", []):
                 if p.get("poll") in ("AP Top 25", "Playoff Committee Rankings"):
@@ -111,17 +116,21 @@ def predict(games: pd.DataFrame, season=None, week=None) -> pd.DataFrame:
     mdist, tdist = ScoreDist.from_dict(meta["margin_dist"]), ScoreDist.from_dict(meta["total_dist"])
     if season is None or week is None:
         recent = pd.Timestamp.now(tz="UTC") - pd.Timedelta(days=4)        # cancelled old games never get scores
-        up = games[(games["game_type"] == "REG") & ~games["played"] & (games["kickoff"] > recent)].sort_values("kickoff")
+        up = games[~games["played"] & (games["kickoff"] > recent)].sort_values(["week", "kickoff"])   # bowls come last
         if up.empty:
-            print("No upcoming college regular-season games.")        # the NFL half of the weekly run still has to finish
+            print("No upcoming college games.")        # the NFL half of the weekly run still has to finish
             return up
         season, week = season or int(up.iloc[0]["season"]), week or int(up.iloc[0]["week"])
-    wk = games[(games["season"] == season) & (games["week"] == week) & (games["game_type"] == "REG")].copy()
+    wk = games[(games["season"] == season) & (games["week"] == week)].copy()
+    bowls = week > 20                                  # cfb_data.load_games puts the whole postseason in week 21
     wk = pd.concat([wk, predict_models(bundle["models"], wk, bundle["features"])], axis=1)
     wk = fair_view(wk, mdist, tdist, meta["beta_margin"], meta["beta_total"], win_calib=tuple(meta["win_calib"]))
     wk = picks(wk)
     wk = add_model_only(wk, mdist, tdist, win_calib=tuple(meta["win_calib"]))
-    wk = add_tested_hit_rates(wk, meta.get("mo_hit_rates", {}))
+    if bowls:                                          # failed the bowl test (EXPERIMENTS.md 2026-12-15): never flag a bet
+        wk[["value_ats", "value_tot", "value_ml"]] = False
+    else:
+        wk = add_tested_hit_rates(wk, meta.get("mo_hit_rates", {}))
     import matchup_stats
     wk = matchup_stats.add_cfb(wk, games)
 
@@ -146,7 +155,8 @@ def predict(games: pd.DataFrame, season=None, week=None) -> pd.DataFrame:
 
     now = pd.Timestamp.now(tz="UTC")
     todo = wk[wk["spread"].notna() & ~wk["played"] & (pd.to_datetime(wk["kickoff"], utc=True) > now)]
-    n = ledger.record(todo, now, ledger.CFB_LEDGER)
+    path = ledger.BOWL_LEDGER if bowls else ledger.CFB_LEDGER
+    n = ledger.record(todo, now, path)
     import snapshots
     snapshots.save(wk, OUT / "line_snapshots.csv", now)
     extra = ["tv", "venue", "city", "played", "home_name", "away_name", "home_abbr", "away_abbr", "home_logo", "away_logo",
@@ -157,13 +167,15 @@ def predict(games: pd.DataFrame, season=None, week=None) -> pd.DataFrame:
     (OUT / f"week_{season}_{week:02d}.json").write_text(wk[keep].to_json(orient="records", indent=1))
     (OUT / "current.json").write_text(json.dumps({"season": int(season), "week": int(week)}))
     lined = wk["spread"].notna().sum()
-    print(f"College {season} week {week}: {len(wk)} games ({lined} with lines), {n} picks logged to output/cfb/ledger.csv")
+    print(f"College {season} week {week}: {len(wk)} games ({lined} with lines), {n} picks logged to {path.as_posix()}")
     return wk
 
 
 def run(season=None, week=None):
     games = cfb_model.load(refresh_current=True)
     grade.main(ledger.CFB_LEDGER, schedule_for_grading(games), "College")
+    if ledger.BOWL_LEDGER.exists():
+        grade.main(ledger.BOWL_LEDGER, schedule_for_grading(games), "College bowls (kept separate)")
     train(games)
     return predict(games, season, week)
 
