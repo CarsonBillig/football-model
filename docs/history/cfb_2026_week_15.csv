@@ -1,2 +1,2 @@
 homeTeam,awayTeam,predicted,side,sideLine,homeScore,awayScore,margin,atsWin,valueBet,winnerPick,winnerProb,winnerResult,totalPick,totalResult,modelOnlyPredicted,modelOnlySide,modelOnlyLine,modelOnlyAtsWin,mlConfidence,spreadConfidence,totalConfidence,modelOnlyMlTested,modelOnlySpreadTested,modelOnlyTotalTested,closingLineValue,kickoff
-Army,Navy,-2.59,Army,3.0,,,,,,Navy,55.9,,Over 36.5,,6.32,Army,3.0,,55.9,51.5,56.1,43.9,51.3,52.0,,2026-12-12 20:00:00+00:00
+Army,Navy,-2.59,Army,3.0,27.0,24.0,3.0,Win,,Navy,55.9,Loss,Over 36.5,Win,6.32,Army,3.0,Win,55.9,51.5,56.1,43.9,51.3,52.0,0.0,2026-12-12 20:00:00+00:00
