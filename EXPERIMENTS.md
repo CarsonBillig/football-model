@@ -30,6 +30,7 @@ Every idea tested, with the result and the decision, so nothing failed gets trie
 | 2026-11-04 | College: detect QB changes from passing box scores (last game started by someone other than the season's main QB; plain and weighted by the main QB's share of attempts) | 2,418 of 11,260 games had a change on one side. Holdout 2024-26 error vs Vegas +0.808 -> +0.805 / +0.804, but model-only ATS 51.8% -> 51.7% / 51.6% and site picks 1214-1113 -> 1210-1117 / 1212-1115; 2016-23 error worse (+0.729 -> +0.732 / +0.731). Seen afterwards, not a preset test: our picks in QB-change games went 896-924 (49.2%) vs about 51.5% in the rest | not shipped; box scores cached in cache/cfb/passers_* |
 | 2026-12-14 | Is the live weekly pipeline broken? (live vs backtest predictions for the same 2026 college games) | weeks 5-9, 291 games: model margins correlate 0.993, average gap 1.0 pt; live picks 140-143 (49.5%) vs backtest 146-140 (51.0%) on the same games | no bug: the gap is the model |
 | 2026-12-14 | NFL: skip weeks 17-18 (teams resting starters)? | backtest site picks 60-46 (56.6%) in 2018-22, 49-47 (51.0%) in 2023-25 | no skip needed |
+| 2026-12-15 | College: post picks for bowls and the playoff? (preset rule: error vs Vegas within 0.5 pts of the regular-season gap in both periods, spread picks at least 50%) | 400 bowls: spread 204-191 (51.6%), winners 64.8% (75.9% in the regular season), totals 198-200. Error vs Vegas +1.13 vs +0.73 regular (2016-23, passes), +1.59 vs +0.60 (2024-25, 92 games, fails); spread 45-45 in 2024-25 | not shipped |
 
 ## Queued
 
