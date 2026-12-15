@@ -113,7 +113,8 @@ def predict(games: pd.DataFrame, season=None, week=None) -> pd.DataFrame:
         recent = pd.Timestamp.now(tz="UTC") - pd.Timedelta(days=4)        # cancelled old games never get scores
         up = games[(games["game_type"] == "REG") & ~games["played"] & (games["kickoff"] > recent)].sort_values("kickoff")
         if up.empty:
-            raise SystemExit("No upcoming college regular-season games.")
+            print("No upcoming college regular-season games.")        # the NFL half of the weekly run still has to finish
+            return up
         season, week = season or int(up.iloc[0]["season"]), week or int(up.iloc[0]["week"])
     wk = games[(games["season"] == season) & (games["week"] == week) & (games["game_type"] == "REG")].copy()
     wk = pd.concat([wk, predict_models(bundle["models"], wk, bundle["features"])], axis=1)
