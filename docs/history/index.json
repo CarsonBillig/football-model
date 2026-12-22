@@ -204,6 +204,15 @@
   "file": "nfl_2026_week_15.csv",
   "tab": "NFL 2026 Wk 15",
   "games": 16,
+  "graded": 16
+ },
+ {
+  "sport": "NFL",
+  "season": 2026,
+  "week": 16,
+  "file": "nfl_2026_week_16.csv",
+  "tab": "NFL 2026 Wk 16",
+  "games": 16,
   "graded": 0
  }
 ]
