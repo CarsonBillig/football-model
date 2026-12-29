@@ -292,7 +292,7 @@
   },
   "training_games": 10793,
   "trained_through": "2026 week 15",
-  "trained_at": "2026-12-22T15:44:54+00:00",
+  "trained_at": "2026-12-29T14:28:22+00:00",
   "verdict": "College backtest 2016-2026: winners 6543-2047 (76.2%), ATS 4298-4134-158 (51.0%), model-only ATS 50.9%. Model-vs-closing-line information t=2.1.",
   "backtest_records": {
     "su": {
