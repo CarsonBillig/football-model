@@ -810,6 +810,8 @@ def section(sport: str, cfg: dict) -> str | None:
     season, week = c["season"], c["week"]
     bowls = sport == "cfb" and week > 20               # bowls and playoff: labeled, with their own record
     wk = load_week(season, week, cfg["out"], ledger.BOWL_LEDGER if bowls else cfg["ledger"])
+    if wk["su_out"].isna().any():                      # finished games leave the cards; Pick history still has them
+        wk = wk[wk["su_out"].isna()]
     led = ledger.load(cfg["ledger"])
     history, n_hist, bowl_note = history_html(led), int(led["su_out"].notna().sum()), ""
     if sport == "cfb":
