@@ -34,10 +34,10 @@ LINE_MAP = {  # unified column <- (ESPN current, nflverse fallback)
 }
 
 
-def next_week(games: pd.DataFrame) -> tuple[int, int]:
+def next_week(games: pd.DataFrame) -> tuple[int, int] | None:
     up = games[(games["game_type"] == "REG") & ~games["played"]].sort_values(["gameday", "game_id"])
     if up.empty:
-        raise SystemExit("No upcoming regular-season games found.")
+        return None
     return int(up.iloc[0]["season"]), int(up.iloc[0]["week"])
 
 
@@ -72,8 +72,11 @@ def run(season=None, week=None, build_site=True):
     if features != bundle["features"]:
         raise SystemExit("Feature list changed since training - run `python train_final.py`.")
     if season is None or week is None:
-        s, w = next_week(games)
-        season, week = season or s, week or w
+        nxt = next_week(games)
+        if nxt is None:                           # season over: the run goes on (college, props, site)
+            print("No upcoming regular-season games.")
+            return None
+        season, week = season or nxt[0], week or nxt[1]
     wk = games[(games["game_type"] == "REG") & (games["season"] == season) & (games["week"] == week)].copy()
     if wk.empty:
         raise SystemExit(f"No games for {season} week {week}.")
