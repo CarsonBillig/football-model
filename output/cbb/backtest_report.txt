@@ -1,0 +1,105 @@
+college basketball: 56286 out-of-sample games with lines (2016-2027; settings chosen on 2016-2021, holdout from 2022)
+
+==========================================================================================
+A. PROJECTION ACCURACY vs THE CLOSING LINE   (paired t > 0 = worse than market; |t| > 2 significant)
+==========================================================================================
+                projection   RMSE    MAE  t_vs_market
+     MARKET closing spread 11.173  8.801          NaN
+        fundamentals model 11.417  8.990       19.113
+    fair blend (published) 11.169  8.810       -1.595
+      MARKET closing total 16.700 13.132          NaN
+fundamentals model (total) 16.871 13.273       12.781
+        fair blend (total) 16.690 13.132       -2.626
+
+==========================================================================================
+B. DOES THE MODEL KNOW SOMETHING THE LINE DOESN'T?   slope of (result - market) on (model - market)
+==========================================================================================
+slope 0 = no information beyond the line, 1 = the model is right and the line is wrong. t > 2 is evidence.
+target    period     n  slope     t
+margin 2018-2022 31843  0.160 6.692
+margin     2023+ 24443  0.088 3.479
+margin       all 56286  0.125 7.224
+ total 2018-2022 31843  0.267 8.903
+ total     2023+ 24443  0.103 2.963
+ total       all 56286  0.198 8.734
+
+==========================================================================================
+C. WIN PROBABILITY QUALITY   (lower log loss / Brier is better)
+==========================================================================================
+                      source  accuracy  brier  log_loss
+MARKET moneyline (de-vigged)     0.724  0.180     0.534
+      fair blend (published)     0.724  0.180     0.532
+
+==========================================================================================
+D. PICK RECORD - one pick per game per market, the way the site shows it (closing lines)
+==========================================================================================
+              market    period     W     L   P  win_pct  p_better
+straight up (winner) 2018-2023 27518 10056   0    0.732     0.000
+straight up (winner)     2024+ 13735  4977   0    0.734     0.000
+straight up (winner)       all 41253 15033   0    0.733     0.000
+  against the spread 2018-2023 18899 18109 566    0.511     1.000
+  against the spread     2024+  9506  9206   0    0.508     1.000
+  against the spread       all 28405 27315 566    0.510     1.000
+ totals (over/under) 2018-2023 19106 18137 331    0.513     1.000
+ totals (over/under)     2024+  9402  9310   0    0.502     1.000
+ totals (over/under)       all 28508 27447 331    0.509     1.000
+   MODEL-ONLY winner 2018-2023 27300 10274   0    0.727     0.000
+   MODEL-ONLY winner     2024+ 13621  5091   0    0.728     0.000
+   MODEL-ONLY winner       all 40921 15365   0    0.727     0.000
+   MODEL-ONLY spread 2018-2023 19022 17986 566    0.514     1.000
+   MODEL-ONLY spread     2024+  9506  9206   0    0.508     1.000
+   MODEL-ONLY spread       all 28528 27192 566    0.512     1.000
+   MODEL-ONLY totals 2018-2023 19192 18051 331    0.515     0.999
+   MODEL-ONLY totals     2024+  9402  9310   0    0.502     1.000
+   MODEL-ONLY totals       all 28594 27361 331    0.511     1.000
+p_better = one-sided p-value that the true hit rate beats break-even (50% SU, 52.4% at -110).
+
+By season:
+ season        SU           ATS  ATS%          O/U  beta_m  beta_t
+   2016 2910-1020  1876-1964-90 0.489 1948-1940-42   0.000   0.000
+   2017 2860-1063 1987-1832-104 0.520 2029-1834-60   0.109   0.214
+   2018 2925-1040  2002-1892-71 0.514 1983-1935-47   0.156   0.302
+   2019 4062-1443  2820-2601-84 0.520 2769-2677-59   0.153   0.304
+   2020 3876-1405  2602-2603-76 0.500 2742-2485-54   0.153   0.281
+   2021 2804-1113  1943-1909-65 0.504 1941-1951-25   0.136   0.280
+   2022 3905-1417  2718-2531-73 0.518 2707-2574-41   0.137   0.254
+   2023 4176-1555   2951-2777-3 0.515  2987-2741-3   0.160   0.267
+   2024 3871-1437   2778-2530-0 0.523  2662-2646-0   0.183   0.279
+   2025 4015-1420   2770-2665-0 0.510  2712-2723-0   0.181   0.260
+   2026 4114-1571   2861-2824-0 0.503  2867-2818-0   0.166   0.233
+   2027  1735-549   1097-1187-0 0.480  1161-1123-0   0.146   0.208
+
+==========================================================================================
+E. VALUE BETS - only picks with EV >= 2% at the closing price
+==========================================================================================
+   market    period  bets    W    L  P    roi  roi_lo  roi_hi      t
+   spread 2018-2023  1004  532  460 12  0.024  -0.035   0.083  0.788
+   spread     2024+  1066  552  514  0 -0.011  -0.069   0.048 -0.391
+   spread       all  2070 1084  974 12  0.006  -0.035   0.046  0.265
+    total 2018-2023  2304 1228 1057 19  0.026  -0.013   0.064  1.304
+    total     2024+  1054  520  534  0 -0.058  -0.116   0.002 -1.976
+    total       all  3358 1748 1591 19 -0.001  -0.032   0.031 -0.035
+moneyline 2018-2023  2141  839 1302  0 -0.072  -0.132  -0.015 -2.374
+moneyline     2024+   696  323  373  0  0.027  -0.070   0.130  0.525
+moneyline       all  2837 1162 1675  0 -0.048  -0.101   0.003 -1.833
+
+==========================================================================================
+F. CALIBRATION - published win probability vs what happened
+==========================================================================================
+ games  predicted  actual
+  7036      0.231   0.222
+  7113      0.425   0.423
+  6958      0.534   0.536
+  7036      0.622   0.618
+  7036      0.707   0.705
+  7035      0.791   0.791
+  7036      0.883   0.885
+  7036      0.969   0.969
+
+==========================================================================================
+HOLDOUT RULE (2022-2026)
+==========================================================================================
+  spread: published number +0.005 pts vs the closing line, picks 14078-13327 (51.4%) -> not good enough to bet
+  total: published number -0.000 pts vs the closing line, picks 13935-13502 (50.8%) -> not good enough to bet
+
+College basketball backtest 2016-2027: winners 73.3%, spread 28405-27315 (51.0%), totals 28508-27447 (50.9%). Model-vs-closing-line information: margin t=7.2, total t=8.7.

@@ -57,7 +57,11 @@ def _num(x):
 # --------------------------------------------------------------------------------------- this week's board
 def week_board(season: int, week: int, seasontype: int = 2) -> pd.DataFrame:
     """One row per game: kickoff, TV, venue, records, logos, OPEN and CURRENT lines (DraftKings via ESPN)."""
-    js = _get(f"{SITE}/scoreboard", seasontype=seasontype, week=week, dates=season)
+    return board(_get(f"{SITE}/scoreboard", seasontype=seasontype, week=week, dates=season))
+
+
+def board(js: dict) -> pd.DataFrame:
+    """An ESPN scoreboard response as one row per game (any sport)."""
     rows = []
     for ev in js.get("events", []):
         c = ev["competitions"][0]

@@ -19,7 +19,7 @@ Every change, test and answer is judged by that.
 
 - **Walk-forward only:** nothing from a game itself, or from after kickoff, feeds its own prediction.
 - **Tune, then hold out:** tune on earlier seasons and confirm on later seasons the model never saw (NFL: tune 2018-2022,
-  hold out 2023+; college: hold out 2024+; NHL: test 2022+).
+  hold out 2023+; college: hold out 2024+; college basketball: tune 2016-2021, hold out 2022+; NHL: test 2022+).
 - **Ship only real gains:** a change goes in only if it beats the current model on the holdout, on the same games.
   Otherwise revert it.
 - **Judge the picks we bet, not just the model's error.** Every test's preset rule includes the record of the site's
@@ -44,6 +44,10 @@ Every change, test and answer is judged by that.
 - **This folder (`nfl_model_v2`):** NFL and college. Weekly run: `run_weekly.bat` -> `update_model.py`. Backtests:
   `backtest.py` (NFL) and `cfb_model.py` (college). Pick history: `output/ledger.csv` and `output/cfb/ledger.csv`
   (bowls and playoff, kept separate: `output/cfb/bowl_ledger.csv`).
+- **College basketball (same folder):** `cbb_data.py` (CollegeBasketballData.com, same key and monthly quota as college
+  football), `cbb_model.py` (ratings and backtest), `cbb_pipeline.py` (one day of games per run; books post these lines
+  on game day). The weekly run includes it; `update_model.py --cbb-only` runs it alone. Pick history:
+  `output/cbb/ledger.csv`.
 - **`../nhl_model`:** NHL. Daily run: `run_daily.bat` -> `nhl_predict.py`. Backtest: `nhl_backtest.py`.
 
 ## Coding guidelines

@@ -54,14 +54,14 @@ def record(outcome: pd.Series, breakeven=0.5) -> dict:
 
 
 # ------------------------------------------------------------------------------------------------ pipeline
-def price_walk_forward(games: pd.DataFrame, oos: pd.DataFrame) -> tuple[pd.DataFrame, dict]:
+def price_walk_forward(games: pd.DataFrame, oos: pd.DataFrame, total_kind: str = "total") -> tuple[pd.DataFrame, dict]:
     """Season by season: fit distributions + beta on earlier seasons, price this season."""
     hist = usable(games).dropna(subset=["spread_line", "total_line"])
     parts, betas = [], {}
     for season in sorted(oos["season"].unique()):
         prior = hist[hist["season"] < season]
         md = ScoreDist("margin").fit(prior["result"], prior["spread_line"])
-        td = ScoreDist("total").fit(prior["total"], prior["total_line"])
+        td = ScoreDist(total_kind).fit(prior["total"], prior["total_line"])
         cur = oos[oos["season"] == season].copy()
         earlier = pd.concat(parts) if parts else pd.DataFrame()
         bm = estimate_beta(earlier["result"], earlier["mkt_margin"], earlier["fund_margin"]) if len(earlier) else {"beta": 0.0}

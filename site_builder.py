@@ -72,7 +72,11 @@ def odds(o) -> str:
 
 def pct(p, digits=0) -> str:
     p = _num(p)
-    return "—" if p is None else f"{p * 100:.{digits}f}%"
+    if p is None:
+        return "—"
+    if digits == 0 and (0 < p < 0.005 or 0.995 < p < 1):  # nothing is certain: no 0% or 100% chances
+        return "&lt;1%" if p < 0.5 else "&gt;99%"
+    return f"{p * 100:.{digits}f}%"
 
 
 def rec(r) -> str:
@@ -416,7 +420,14 @@ KEY_STATS = {
                 ("Yards / pass attempt allowed", "Pass D"), ("Yards / carry allowed", "Run D"),
                 ("Takeaways / game", "Takeaways")],
 }
-KEY_LABELS = {label for spokes in KEY_STATS.values() for label, _ in spokes}
+CBB_KEY_STATS = {
+    "Offense": [("Points / 100 possessions", "Efficiency"), ("Effective shooting %", "Shooting"), ("3-point %", "Threes"),
+                ("Offensive rebound %", "Rebounding"), ("Turnovers / 100 possessions", "Ball security")],
+    "Defense": [("Points allowed / 100 possessions", "Efficiency"), ("Effective shooting % allowed", "Shot defense"),
+                ("Blocks / game", "Blocks"), ("Defensive rebound %", "Rebounding"),
+                ("Turnovers forced / 100 possessions", "Takeaways")],
+}
+KEY_LABELS = {label for stats in (KEY_STATS, CBB_KEY_STATS) for spokes in stats.values() for label, _ in spokes}
 
 
 def radar_svg(title, spokes, away, home) -> str:
@@ -452,7 +463,8 @@ def radar_charts(r) -> str:
         return ""
     pctl = lambda label, k: 50 if by.get(label, {}).get(k) is None else by[label][k]
     charts = "".join(radar_svg(side, [s for _, s in spokes], [pctl(lb, "ap") for lb, _ in spokes],
-                               [pctl(lb, "hp") for lb, _ in spokes]) for side, spokes in KEY_STATS.items())
+                               [pctl(lb, "hp") for lb, _ in spokes])
+                     for side, spokes in (CBB_KEY_STATS if "Effective shooting %" in by else KEY_STATS).items())
     A, H = short(r, r["away_team"]), short(r, r["home_team"])
     return (f'<div class="rds">{charts}</div><p class="rd-key"><i class="ka"></i>{A}<i class="kh"></i>{H}</p>'
             f'<p class="mnote">League percentile for each stat: farther out is better. Turnovers count in your favor when '
@@ -636,7 +648,7 @@ def game_row(r) -> str:
                            ("tot", "Total", f"{str(r.get('tot_pick') or '').title()} {tl:.1f}" if tl is not None else ""),
                            ("ml", "Moneyline", f"{r.get('ml_pick') or ''} {odds(r.get('ml_odds'))}")):
         ev = _num(r.get(f"{m}_ev"))
-        if ev is None or not what.strip():
+        if ev is None or not _has(r.get(f"{m}_pick")):
             continue
         stake = _num(r.get(f"{m}_stake")) or 0
         o = odds(r.get(f"{m}_odds")) or "−110"
@@ -709,13 +721,16 @@ def spotlight(wk: pd.DataFrame) -> str:
     return f'<section class="spots">{both(cards(""), cards("mo_"))}</section>'
 
 
-def history_html(led: pd.DataFrame, title: str | None = None) -> str:
+def history_html(led: pd.DataFrame, title: str | None = None, days: int | None = None) -> str:
+    """Graded picks by week, or by day for the latest `days` days with games (basketball: too many games for a season's list)."""
     g = led[led["su_out"].notna()].copy()
     if g.empty:
         return ('<div class="empty"><b>No graded picks yet.</b><p>Every game is logged before kickoff. After the games, run the '
                 'update again and each pick shows up here marked ✓ (won), ✗ (lost) or P (push).</p></div>')
     out = []
-    for (season, week), wk in sorted(g.groupby(["season", "week"]), key=lambda x: x[0], reverse=True):
+    day = pd.to_datetime(g["kickoff"], utc=True).dt.tz_convert(ET).dt.date if days else None
+    groups = sorted(g.groupby(["season", day.rename("day")] if days else ["season", "week"]), key=lambda x: x[0], reverse=True)
+    for (season, week), wk in groups[:days]:
         s = grade.summary(wk)
         rows = []
         for _, r in wk.sort_values("kickoff").iterrows():
@@ -738,7 +753,7 @@ def history_html(led: pd.DataFrame, title: str | None = None) -> str:
                     f"Winners {rec(s['mo_su'])} · Spread {rec(s['mo_ats'])} · Totals {rec(s['mo_tot'])}")
         out.append(f"""
 <section class="wk">
-  <header><h3>{title or f"Week {int(week)}"} <span>{int(season)}</span></h3><p>{summ}</p></header>
+  <header><h3>{title or (week.strftime(F("%a %b %-d")) if days else f"Week {int(week)}")} <span>{week.year if days else int(season)}</span></h3><p>{summ}</p></header>
   <div class="scroll"><table>
     <thead><tr><th>Game</th><th>Final</th><th>Winner</th><th>Spread</th><th>Total</th><th title="closing line value, points">CLV</th></tr></thead>
     <tbody>{''.join(rows)}</tbody></table></div>
@@ -761,7 +776,7 @@ def ribbons(live: dict, bt: dict, meta: dict) -> str:
         if live["graded"] == 0 and bt.get(f"{pre}su"):
             label = f"Backtest {span}"
             items = "".join(ribbon_item(l, conv(bt[f"{pre}{k}"])) for l, k in (("Winners", "su"), ("Spread", "ats"), ("Totals", "tot")))
-            note = "Out-of-sample test on every game at closing lines. Live tracking starts with this week's picks."
+            note = "Out-of-sample test on every game at closing lines. Live tracking starts with these picks."
         else:
             label = "Live record"
             items = "".join(ribbon_item(l, live[f"{pre}{k}"]) for l, k in (("Winners", "su"), ("Spread", "ats"), ("Totals", "tot")))
@@ -794,12 +809,32 @@ SPORTS = {
                      "All FCS opponents share one rating. Retrained every week on every completed game.",
             "keynum": "Games end by 3 or 7 more often than other margins (less sharply in college than the NFL), so half points near them matter more.",
             "market": "College closing lines are efficient, though less than the NFL's"},
+    "cbb": {"label": "Basketball", "out": Path("output/cbb"), "ledger": ledger.CBB_LEDGER, "daily": True,
+            "model": "College basketball: a ridge regression on daily team ratings (offense and defense per possession, adjusted for the "
+                     "opponent, once as scored and once with three-point and free-throw luck evened out; pace; final scores; past "
+                     "betting lines), plus rest and neutral courts. All non-Division I opponents share one rating. Retrained "
+                     "every run on every completed game.",
+            "keynum": "Basketball margins have no strong key numbers, so a half point is worth about the same anywhere.",
+            "market": "College basketball closing lines are efficient"},
 }
 
 
 BOWL_NOTE = ('<div class="empty"><b>Bowls and playoff: not tested well enough to bet.</b><p>In the last two bowl seasons the model did '
              'about a point worse against the sportsbook line than it does in the regular season, so no value bets are flagged here. '
              'These picks are tracked on their own and are not in the live record above. Bowls so far: {}.</p></div>')
+
+
+def cbb_note(rule: dict) -> str:
+    """What the holdout seasons said about each market, in plain words (empty when both passed)."""
+    bad = [name for m, name in (("ats", "spread"), ("tot", "total")) if not rule[m]["bettable"]]
+    if not bad:
+        return ""
+    tested = " and ".join(f"{name} picks won {rule[m]['win_pct']:.1%} ({rule[m]['W']:,}–{rule[m]['L']:,})"
+                          for m, name in (("ats", "spread"), ("tot", "total")))
+    what = "" if len(bad) == 2 else f" {bad[0].capitalize()} picks"
+    return (f'<div class="empty"><b>College basketball:{what} not tested well enough to bet.</b><p>On five seasons the model had never '
+            f'seen, {tested}. Break-even is 52.4%, so {"no value bets are" if len(bad) == 2 else f"no {bad[0]} value bets are"} flagged '
+            'here. Sportsbooks post these lines on game day, so the page shows one day at a time.</p></div>')
 
 
 def section(sport: str, cfg: dict) -> str | None:
@@ -813,7 +848,8 @@ def section(sport: str, cfg: dict) -> str | None:
     if wk["su_out"].isna().any():                      # finished games leave the cards; Pick history still has them
         wk = wk[wk["su_out"].isna()]
     led = ledger.load(cfg["ledger"])
-    history, n_hist, bowl_note = history_html(led), int(led["su_out"].notna().sum()), ""
+    daily = cfg.get("daily", False)                     # basketball: one day of games at a time
+    history, n_hist, bowl_note = history_html(led, days=14 if daily else None), int(led["su_out"].notna().sum()), ""
     if sport == "cfb":
         bl = ledger.load(ledger.BOWL_LEDGER)
         n_bowl = int(bl["su_out"].notna().sum())
@@ -826,6 +862,8 @@ def section(sport: str, cfg: dict) -> str | None:
     live = grade.summary(led if not led.empty else pd.DataFrame(columns=ledger.COLUMNS))
     meta = json.loads((cfg["out"] / "model_meta.json").read_text())
     bt = meta.get("backtest_records", {})
+    if daily:
+        bowl_note = cbb_note(meta["rule"])
     first, last = wk["kick_et"].iloc[0], wk["kick_et"].iloc[-1]
     span = first.strftime(F("%b %-d")) + ("" if first.date() == last.date() else " – " + last.strftime(F("%b %-d")))
     # player-prop experiment (NFL only): this week's picks go into each game's view, graded picks into Prop history
@@ -847,8 +885,9 @@ def section(sport: str, cfg: dict) -> str | None:
     n_value = int(sum(any(truthy(r.get(f"value_{m}")) for m in ("ats", "tot", "ml")) for _, r in wk.iterrows()))
     n_top = int(sum(_has(r.get("home_rank")) or _has(r.get("away_rank")) for _, r in wk.iterrows()))
     top_tab = f'<button data-t="top" aria-pressed="false">Top 25<sup>{n_top}</sup></button>' if n_top else ""
-    return SECTION.substitute(
-        sport=sport, label=cfg["label"], season=season, title="Bowl <em>season</em>" if bowls else f"Week <em>{week}</em>",
+    html = SECTION.substitute(
+        sport=sport, label=cfg["label"], season_label=f"{season - 1}–{season % 100}" if daily else season,
+        start="tip-off" if daily else "kickoff", period="today" if daily else "this week", title=(first.strftime(F("%A <em>%b %-d</em>")) if daily else "Bowl <em>season</em>" if bowls else f"Week <em>{week}</em>"),
         bowl_note=bowl_note, span=span, n_games=len(wk), n_value=n_value, top_tab=top_tab,
         updated=datetime.now(ET).strftime(F("%a %b %-d, %-I:%M %p ET")), trained=escape(meta.get("trained_through", "")),
         ribbon=ribbons(live, bt, meta), spotlight=spotlight(wk), rows="".join(rows), history=history,
@@ -857,6 +896,7 @@ def section(sport: str, cfg: dict) -> str | None:
         bt_ats=(lambda r: f"{r['win_pct'] * 100:.1f}%" if r else "—")(bt.get("ats")),
         bt_mo_ats=(lambda r: f"{r['win_pct'] * 100:.1f}%" if r else "—")(bt.get("mo_ats")),
         model_text=cfg["model"], keynum_text=cfg["keynum"], market_text=cfg["market"])
+    return html.replace("before kickoff", "before tip-off") if daily else html
 
 
 def build(*_ignored) -> Path:
@@ -871,7 +911,7 @@ def build(*_ignored) -> Path:
         switch = ('<div class="seg" id="sportsw" role="group" aria-label="Sport">' + "".join(
             f'<button data-s="{k}" aria-pressed="{str(n == 0).lower()}">{SPORTS[k]["label"]}</button>' for n, (k, _) in enumerate(parts)) + "</div>")
     html = SHELL.substitute(sections="".join(parts_html for _, parts_html in parts), sport_switch=switch,
-                            first=parts[0][0], brand="Football model" if len(parts) > 1 else f"{SPORTS[parts[0][0]]['label']} model")
+                            first=parts[0][0], brand="Sports model" if any(k == "cbb" for k, _ in parts) else "Football model" if len(parts) > 1 else f"{SPORTS[parts[0][0]]['label']} model")
     path = SITE / "index.html"
     path.write_text(html, encoding="utf-8")
     return path
@@ -880,8 +920,8 @@ def build(*_ignored) -> Path:
 SECTION = Template(r"""<div class="sport" data-sport="$sport">
 <section class="mast">
   <h1><small class="lg-label">$label</small>$title</h1>
-  <div class="kick"><span>$season season · $span · $n_games games</span>
-    <span class="count">—</span><span class="countlbl">until next kickoff</span>
+  <div class="kick"><span>$season_label season · $span · $n_games games</span>
+    <span class="count">—</span><span class="countlbl">until next $start</span>
     <span>Updated $updated · trained through $trained</span></div>
 </section>
 $ribbon
@@ -897,7 +937,7 @@ $spotlight
 </nav>
 <main>
 <div class="board">$rows
-  <div class="empty hidden novalue"><b>No value bets this week.</b><p>A bet only gets flagged when the model expects at least +2% profit at the listed price.
+  <div class="empty hidden novalue"><b>No value bets $period.</b><p>A bet only gets flagged when the model expects at least +2% profit at the listed price.
   Most weeks the sportsbook line is close to right, so passing is the normal outcome. Each game's leans are still under All games.</p></div>
 </div>
 <div class="history hidden">$history</div>
@@ -932,7 +972,7 @@ $props_hist
     <div class="lg"><div class="ex"><span><span class="mk win">✓</span> won &nbsp;<span class="mk loss">✗</span> lost &nbsp;<span class="mk push">P</span> push</span></div>
       <div><h4>Results</h4><p>After games are graded, each pick is marked. A push means the final margin landed exactly on the line, so the bet is refunded.</p></div></div>
     <div class="lg"><div class="ex"><span class="chip">in 2h 10m</span><span class="chip locked">Locked</span><span class="chip final">Final</span></div>
-      <div><h4>Game status</h4><p>Before kickoff the chip counts down, and re-running the update can still refresh the pick. At kickoff the pick is locked into the history. Final means graded.</p></div></div>
+      <div><h4>Game status</h4><p>Before $start the chip counts down, and re-running the update can still refresh the pick. At $start the pick is locked into the history. Final means graded.</p></div></div>
     <div class="lg"><div class="ex"><span class="seg"><button aria-pressed="true" tabindex="-1">Market-adjusted</button><button aria-pressed="false" tabindex="-1">Model only</button></span></div>
       <div><h4>Two views</h4><p><b>Market-adjusted</b> starts from the sportsbook line and moves only as far as the model has earned. <b>Model only</b> is the pure model, the way most public models show picks. Both are tracked in the pick history.</p></div></div>
     <div class="lg"><div class="ex"><span class="lbl">Details +</span></div>
@@ -948,7 +988,7 @@ $props_hist
     <div><dt>Break-even 52.4%</dt><dd>Because of the juice, you must win 52.4% of −110 bets just to break even.</dd></div>
     <div><dt>Expected value (EV)</dt><dd>Average profit per $$1 bet if the model's probability is right. +2% means 2 cents per dollar over the long run.</dd></div>
     <div><dt>Stake</dt><dd>Suggested bet size as a share of your bankroll: a quarter of the Kelly formula, capped at 3%.</dd></div>
-    <div><dt>Opening / current / closing line</dt><dd>The first number posted, the number now, and the final number at kickoff. Lines move as money and news come in.</dd></div>
+    <div><dt>Opening / current / closing line</dt><dd>The first number posted, the number now, and the final number at $start. Lines move as money and news come in.</dd></div>
     <div><dt>CLV (closing line value)</dt><dd>How much better your number was than the closing line. Consistently positive CLV is the best early sign of a real edge.</dd></div>
     <div><dt>Push</dt><dd>The result lands exactly on the line, such as a 3-point win at −3. The bet is refunded.</dd></div>
     <div><dt>Key numbers</dt><dd>$keynum_text</dd></div>
@@ -963,7 +1003,7 @@ $props_hist
     pick, so the model gains or loses trust depending on how it actually does.</p>
     <p><b>Probabilities</b> come from a score distribution that knows about key numbers, calibrated so that 70% picks win about 70% of the time.</p>
     <p><b>Honest scorekeeping.</b> In testing, market-adjusted spread picks hit $bt_ats and model-only picks $bt_mo_ats; 52.4% is needed to profit.
-    Picks are logged before kickoff and never changed afterwards.</p>
+    Picks are logged before $start and never changed afterwards.</p>
   </div>
 </div>
 </main>
@@ -1210,7 +1250,7 @@ footer{margin:70px 0 0;padding:22px 0 44px;border-top:1px solid var(--rule);colo
 $sections
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Matchup view"><div class="m-panel">
   <button class="m-close" id="m-close" aria-label="Close">✕</button><div id="m-body"></div></div></div>
-<footer>Research and entertainment only. No model guarantees profit; bet responsibly. Data: ESPN / DraftKings, nflverse, CollegeFootballData.com.</footer>
+<footer>Research and entertainment only. No model guarantees profit; bet responsibly. Data: ESPN / DraftKings, nflverse, CollegeFootballData.com, CollegeBasketballData.com.</footer>
 </div>
 <script>
 (function(){

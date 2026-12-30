@@ -17,3 +17,6 @@ _v2_backup/
 cache/props/
 cache/props_graded.parquet
 cache/*.log
+
+# college basketball ratings for finished seasons (rebuilt on this computer when missing)
+cache/cbb/ratings/

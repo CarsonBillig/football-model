@@ -7,6 +7,7 @@ Stats with no better direction (e.g. pace) get edge "".
 
 Box-score stats are season to date (games before this week). If a team hasn't played yet this season, last season is used.
 NFL: nflverse weekly team stats + scores.  College: CollegeFootballData season team stats (1 API call per run, cached).
+College basketball: CollegeBasketballData box scores, season to date.
 """
 from __future__ import annotations
 
@@ -251,4 +252,56 @@ def add_cfb(wk: pd.DataFrame, games: pd.DataFrame) -> pd.DataFrame:
     get = lambda team: (table.loc[team].to_dict() if team in table.index else {})
     out = wk.copy()
     out["matchup_stats"] = [matchup_json(get(r["away_team"]), get(r["home_team"]), specs, sd, dist) for _, r in out.iterrows()]
+    return out
+
+
+# ------------------------------------------------------------------------------------------------ college basketball
+CBB = [
+    ("Offense", "Points / game", "ppg", True, ".1f"),
+    ("Offense", "Points / 100 possessions", "ortg", True, ".1f"),
+    ("Offense", "Effective shooting %", "efg", True, "pct"),
+    ("Offense", "3-point %", "tp_pct", True, "pct"),
+    ("Offense", "Free-throw %", "ft_pct", True, "pct"),
+    ("Offense", "Turnovers / 100 possessions", "to_rate", False, ".1f"),
+    ("Offense", "Offensive rebound %", "oreb_pct", True, "pct"),
+    ("Defense", "Points allowed / game", "ppg_a", False, ".1f"),
+    ("Defense", "Points allowed / 100 possessions", "drtg", False, ".1f"),
+    ("Defense", "Effective shooting % allowed", "efg_a", False, "pct"),
+    ("Defense", "Turnovers forced / 100 possessions", "take_rate", True, ".1f"),
+    ("Defense", "Defensive rebound %", "dreb_pct", True, "pct"),
+    ("Defense", "Blocks / game", "blk_pg", True, ".1f"),
+    ("Style", "Pace (possessions / 40 min)", "pace", None, ".1f"),
+    ("Style", "Share of shots from three", "tp_rate", None, "pct"),
+]
+
+
+def cbb_table(box: pd.DataFrame) -> pd.DataFrame:
+    """Season-to-date stats per team from game box scores (each team's opponents give its defensive numbers)."""
+    stats = [c for c in box.columns if c not in ("game_id", "team")]
+    b = box[(box["poss"] >= 40) & (box["pts"] > 0)]
+    m = b.merge(b, on="game_id", suffixes=("", "_a"))
+    m = m[m["team"] != m["team_a"]]
+    s = m.groupby("team")[stats + [f"{c}_a" for c in stats]].sum()
+    g = m.groupby("team").size()
+    d = pd.DataFrame(index=s.index)
+    d["ppg"], d["ppg_a"], d["blk_pg"] = s["pts"] / g, s["pts_a"] / g, s["blk"] / g
+    d["ortg"], d["drtg"] = 100 * s["pts"] / s["poss"], 100 * s["pts_a"] / s["poss_a"]
+    d["efg"], d["efg_a"] = (s["fgm"] + 0.5 * s["tpm"]) / s["fga"], (s["fgm_a"] + 0.5 * s["tpm_a"]) / s["fga_a"]
+    d["tp_pct"], d["ft_pct"], d["tp_rate"] = s["tpm"] / s["tpa"], s["ftm"] / s["fta"], s["tpa"] / s["fga"]
+    d["to_rate"], d["take_rate"] = 100 * s["to"] / s["poss"], 100 * s["to_a"] / s["poss_a"]
+    d["oreb_pct"], d["dreb_pct"] = s["oreb"] / (s["oreb"] + s["dreb_a"]), s["dreb"] / (s["dreb"] + s["oreb_a"])
+    d["pace"] = 40 * s["poss"] / s["minutes"]
+    return d
+
+
+def add_cbb(wk: pd.DataFrame, box: pd.DataFrame, games: pd.DataFrame) -> pd.DataFrame:
+    before = games.loc[games["gameday"] < wk["gameday"].min(), "game_id"]
+    table = cbb_table(box[box["game_id"].isin(before)])
+    cur = games[games["season"] == wk["season"].iloc[0]]
+    d1 = set(cur.loc[cur["home_conf"].notna(), "home_team"]) | set(cur.loc[cur["away_conf"].notna(), "away_team"])
+    league = table[table.index.isin(d1)]
+    sd, dist = _sd(league, CBB), _dist(league, CBB)
+    get = lambda team: table.loc[team].to_dict() if team in table.index else {}
+    out = wk.copy()
+    out["matchup_stats"] = [matchup_json(get(a), get(h), CBB, sd, dist) for a, h in zip(out["away_team"], out["home_team"])]
     return out

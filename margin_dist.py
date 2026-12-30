@@ -29,10 +29,10 @@ from betting import devig_two_way
 
 class ScoreDist:
     def __init__(self, kind: str = "margin", sigma: float = 13.0, weights=None):
-        if kind not in ("margin", "total"):
-            raise ValueError("kind must be 'margin' or 'total'")
+        if kind not in ("margin", "total", "points"):
+            raise ValueError("kind must be 'margin', 'total' or 'points' (basketball totals)")
         self.kind = kind
-        self.K = np.arange(-70, 71) if kind == "margin" else np.arange(0, 131)
+        self.K = np.arange(-70, 71) if kind == "margin" else np.arange(0, 131 if kind == "total" else 281)
         self._widx = np.minimum(np.abs(self.K), 45) if kind == "margin" else self.K
         self.sigma = sigma
         self.w = np.ones(self._widx.max() + 1) if weights is None else np.asarray(weights, dtype=float)
