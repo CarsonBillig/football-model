@@ -28,6 +28,7 @@ from pricing import add_model_only, add_tested_hit_rates, estimate_beta, fair_vi
 
 OUT = cbb_model.OUT
 SCOREBOARD = "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard"
+LOGO = "https://a.espncdn.com/i/teamlogos/ncaa/500/{}.png"
 LIVE = {"spread_line": "cur_spread", "home_spread_odds": "cur_home_spread_odds", "away_spread_odds": "cur_away_spread_odds",
         "total_line": "cur_total", "over_odds": "cur_over_odds", "under_odds": "cur_under_odds",
         "home_moneyline": "cur_home_ml", "away_moneyline": "cur_away_ml", "open_spread": "open_spread", "open_total": "open_total"}
@@ -121,6 +122,8 @@ def predict(games: pd.DataFrame, meta: dict) -> pd.DataFrame:
         t = wk[f"{s}_team"]
         wk[f"{s}_name"] = t
         wk[f"{s}_abbr"] = t.map(info["abbr"]).fillna(t.str[:4].str.upper())
+        logo = t.map(info["espn_id"]).map(lambda i: LOGO.format(int(i)), na_action="ignore")
+        wk[f"{s}_logo"] = wk[f"{s}_logo"].fillna(logo) if f"{s}_logo" in wk else logo      # when ESPN's board is down
     wk["city"] = wk["city"].str.cat(wk["state"], sep=", ")
     wk = wk.rename(columns={"spread_line": "spread", "home_moneyline": "home_ml", "away_moneyline": "away_ml"})
     wk["logged_at"] = now.isoformat(timespec="seconds")
