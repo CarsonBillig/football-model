@@ -158,6 +158,38 @@ def teams(season: int) -> pd.DataFrame:
     return d
 
 
+def _people_rows(name: str, season: int, rows: list[dict]) -> pd.DataFrame:
+    if name == "players":
+        d = pd.DataFrame([(season, r["team"], r["athleteId"], r["minutes"], (r.get("winShares") or {}).get("totalPer40")) for r in rows],
+                         columns=["season", "team", "player_id", "minutes", "ws40"])
+        return d.astype({"minutes": float, "ws40": float})
+    if name == "roster":                               # Division I teams only: the others have no conference here
+        return pd.DataFrame([(t["team"], p["id"]) for t in rows if t.get("conference") for p in t["players"]], columns=["team", "player_id"])
+    return pd.DataFrame([(r["committedTo"]["name"], r["stars"], r["rating"]) for r in rows if r.get("committedTo")],
+                        columns=["team", "stars", "rating"])
+
+
+PEOPLE = {"players": ("/stats/player/season", "season"), "roster": ("/teams/roster", "season"), "recruits": ("/recruiting/players", "year")}
+
+
+def people(name: str, season: int) -> pd.DataFrame:
+    """Player seasons, rosters or recruits: one call each, kept for good. The current rosters are renewed every two weeks."""
+    f = CACHE / f"{name}_{season}.parquet"
+    old = name == "roster" and season == current_season() and f.exists() and time.time() - f.stat().st_mtime > 14 * 86400
+    if f.exists() and not old:
+        return pd.read_parquet(f)
+    path, key = PEOPLE[name]
+    try:
+        d = _people_rows(name, season, get(path, **{key: season}))
+    except (requests.RequestException, RuntimeError):
+        if not old:
+            raise
+        return pd.read_parquet(f)
+    CACHE.mkdir(parents=True, exist_ok=True)
+    d.to_parquet(f)
+    return d
+
+
 if __name__ == "__main__":
     t = time.time()
     jobs = [(n, s) for s in range(FIRST_SEASON, current_season() + 1) for n in TABLES]

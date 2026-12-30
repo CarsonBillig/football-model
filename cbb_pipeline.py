@@ -131,7 +131,7 @@ def predict(games: pd.DataFrame, meta: dict) -> pd.DataFrame:
     todo = wk[wk["spread"].notna() & ~wk["played"] & (pd.to_datetime(wk["kickoff"], utc=True) > now)]
     n = ledger.record(todo, now, ledger.CBB_LEDGER)
     snapshots.save(todo, OUT / "line_snapshots.csv", now)
-    extra = ["tv", "venue", "city", "played", "home_name", "away_name", "home_abbr", "away_abbr", "home_logo", "away_logo",
+    extra = ["espn_id", "tv", "venue", "city", "played", "home_name", "away_name", "home_abbr", "away_abbr", "home_logo", "away_logo",
              "home_color", "away_color", "home_alt_color", "away_alt_color", "home_record", "away_record", "home_rank",
              "away_rank", "matchup_stats", "p_home_cover", "p_spread_push", "p_over", "p_total_push"]
     keep = [c for c in ledger.COLUMNS if c in wk] + [c for c in extra if c in wk]

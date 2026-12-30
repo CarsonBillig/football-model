@@ -34,6 +34,7 @@ Every idea tested, with the result and the decision, so nothing failed gets trie
 | 2026-12-30 | College totals: wind above 10 mph and degrees below 40F (the NFL's two inputs; Open-Meteo history for 10,421 outdoor games). Preset rule: error lower in both periods, and site total picks no worse in 2016-23 and better in 2024-26 | 2016-23: error vs Vegas +0.253 -> +0.216, site picks 3056-3102 (49.6%) -> 3106-3052 (50.4%). 2024-26: error +0.190 -> +0.194, picks 1336-1290 (50.9%) -> 1330-1296 (50.6%). The 3-point rule at the close, 2021-25: 603-524 (53.5%) -> 632-543 (53.8%) | not shipped (fails 2024-26). Caveat: the archive's wind runs about 1 mph lighter from 2024, so its method may have changed; a retest needs one consistent source and 2027 games. Cached in cache/cfb/weather_history.parquet |
 | 2026-12-30 | College basketball, first version: daily team ratings (efficiency, luck-adjusted efficiency, pace, results, past lines), rest, neutral courts. Preset rule: settings chosen on 2016-2021 only, holdout 2022-2026 run once; bets switched on per market only if the published number is no worse than the closing line and picks win more than 52.4% | holdout, 27,481 games: spread picks 14,078-13,327 (51.4%), published number +0.005 pts vs the closing line; totals 13,935-13,502 (50.8%), -0.000 pts. Winners 73%. 2026-27 to Dec 29: spread 1,097-1,187 (48.0%), totals 1,161-1,123 (50.8%) | fails for both markets: shown on the site as "not tested well enough to bet", no value bets |
 | 2026-12-30 | College basketball, extras tried on 2016-2021: stronger luck adjustment, a 20-day form rating, team-specific home edges | form lowered model error (spread +0.173 -> +0.169, totals +0.134 -> +0.125) but not the pick record (50.9% -> 50.8%, 51.6% -> 51.6%); the others changed nothing | not shipped |
+| 2026-12-30 | College basketball: start each season from who is on the roster (returning players, transfers valued by minutes, win shares and their old team's level, recruits; fitted on earlier seasons only) instead of last year's rating. Why: 60% of last season's minutes returned in 2015-16, 26% in 2026-27, and the November error had grown. Preset rule: Nov-Dec model error lower (t > 2), site picks no worse, published error not higher, in 2016-2021 (version chosen there) and in one run on 2022 to Dec 29, 2026 | 2016-2021: Nov-Dec error vs the line +0.318 -> +0.093, site spread picks 50.8% -> 51.2%. 2022 on, 29,765 games: Nov-Dec +0.358 -> +0.137 (t = 10.6), all games +0.204 -> +0.098, published +0.008 -> +0.004, site spread picks 15,175-14,514 (51.1%) -> 15,281-14,408 (51.5%). 2026-27 so far 48.0% -> 50.0%; November 2025-26 and 2024-25 alone 50.5% -> 49.8%. Scrambling later results changes nothing earlier | shipped. Still below the 52.4% break-even, so no value bets; only picks logged live from now on can switch them on |
 
 ## Queued
 
@@ -46,15 +47,3 @@ Every idea tested, with the result and the decision, so nothing failed gets trie
   so 2026 at the opener is not counted. Paper trade. Pass = above 52.4% at the closing line on at least 150 bets, and
   positive average CLV from the first line we log. The threshold stays at 3; an opener counts as bettable only if our
   own snapshot shows it.
-- College basketball: who is on the roster (rule written 2026-12-30, before testing). Why: model error vs the line in
-  November grew from +0.38 pts (2022-23) to +0.85 (2026-27) while the share of last season's minutes that returned fell
-  from 60% to 26%. Idea: a preseason strength for each team from last season's rating, returning players, transfers
-  (valued by minutes, win shares and their old team's level) and recruits, fitted only on earlier seasons, used as the
-  starting point of a results rating and of a market rating. Pick the version and settings on 2016-2021 only. Then one
-  run on 2022 to Dec 29, 2026. Ship only if, in both periods, (a) the model's own spread error in November-December is
-  lower (paired t above 2 in the later period), (b) the site's market-adjusted spread picks win no less often than now on
-  the same games, and (c) the published number's error is not higher. The later seasons were already used once for the
-  first version, so even a pass does not switch bets on: only picks logged live from the change on can do that.
-  Chosen on 2016-2021, before the later seasons were run: both roster ratings added to the current inputs (start worth 7
-  games with a 120-day half-life for results, 0.7 games and 15 days for spreads). There the error vs the line went from
-  +0.318 to +0.091 pts in November-December and +0.173 to +0.082 overall; site picks 50.8% to 51.4%.

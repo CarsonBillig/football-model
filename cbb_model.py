@@ -6,6 +6,7 @@ Ratings are ridge regressions on every earlier game, re-solved for each day (not
   * tempo      - possessions per 40 minutes
   * results    - final margins and totals
   * market     - past closing spreads and totals (what sportsbooks thought of each team)
+  * roster     - results and market again, but each season starts from who is on the roster (cbb_roster.py)
 Recent games count more, last season counts for a fraction, and all non-Division I opponents share one rating.
 A second ridge regression, retrained weekly, combines them into a margin and a total.
 
@@ -27,6 +28,7 @@ from scipy.linalg import cho_factor, cho_solve
 
 import backtest as bt
 import cbb_data
+import cbb_roster
 from betting import BREAKEVEN_110
 from model import walk_forward
 
@@ -38,10 +40,13 @@ TOTAL_KIND = "points"                                   # margin_dist: basketbal
 # half-life in days, share of last season kept, ridge strength. Chosen on 2016-2021 (EXPERIMENTS.md 2026-12-30)
 RATINGS = {"eff": (100, 0.3, 0.7), "shot": (100, 0.3, 0.7), "tempo": (40, 0.2, 1.5), "res": (100, 0.3, 0.4),
            "res_total": (60, 0.2, 3.0), "mkt": (25, 0.5, 0.05), "mkt_total": (15, 0.25, 0.15)}
+# ratings that start each season from the rosters: what they learn from, games the start counts for, half-life in days
+STARTS = {"ros": ("res", 7, 120), "ros_mkt": ("mkt", 0.7, 15)}
 LUCK = 0.5                                              # share of a night's three-point and free-throw shooting kept in "shot"
 
 FEATURES = {
-    "margin": ["eff_margin", "shot_margin", "res_prior", "mkt_prior", "eff_early", "mkt_early", "is_neutral", "rest_diff"],
+    "margin": ["eff_margin", "shot_margin", "res_prior", "mkt_prior", "eff_early", "mkt_early", "ros", "ros_early", "ros_mkt",
+               "ros_mkt_early", "is_neutral", "rest_diff"],
     "total": ["eff_total", "shot_total", "tempo_prior", "res_total_prior", "mkt_total_prior", "eff_total_early", "is_neutral", "rest_min"],
 }
 
@@ -179,11 +184,33 @@ def _rate(job):
     return pd.concat([old, daily_rating(cur, kind, *params, state=state)])
 
 
+def _start(job):
+    x, kind, hl, state = job
+    return daily_rating(x, kind, hl, 1.0, 1e-6, state=state)[kind]
+
+
+def _roster_ratings(g: pd.DataFrame, ex, cached: bool) -> pd.DataFrame:
+    """The STARTS ratings, one job per season. Finished seasons are kept on disk like the other ratings."""
+    now, out = int(g["season"].max()), {}
+    for name, (kind, worth, hl) in STARTS.items():
+        past = g[(g["season"] < now) & (g["season"] >= cbb_roster.FIRST)]
+        f = CACHE / f"{name}_{now - 1}_{worth}_{hl}_{len(past)}.parquet"
+        kept = cached and f.exists()
+        states = cbb_roster.start_states(g, worth)
+        new = list(ex.map(_start, [(x, kind, hl, states[s]) for s, x in g.groupby("season") if s in states and (s == now or not kept)]))
+        old = [pd.read_parquet(f)[name].set_axis(past.index)] if kept else new[:-1]
+        if cached and not kept:
+            pd.concat(old).rename(name).to_frame().to_parquet(f)
+        out[name] = pd.concat(old + new[-1:])
+    return pd.DataFrame(out).reindex(g.index)
+
+
 def build_features(g: pd.DataFrame, cached: bool = True) -> pd.DataFrame:
     need = ["gameday", "season", "home_rt", "away_rt", "location", "played", "home_score", "away_score", "home_poss",
             "away_poss", "home_shot", "away_shot", "home_min", "result", "total", "spread_line", "total_line"]
     with ProcessPoolExecutor(min(6, max(2, (os.cpu_count() or 4) - 2))) as ex:
         parts = list(ex.map(_rate, [(g[need], k, v, cached) for k, v in RATINGS.items()]))
+        parts.append(_roster_ratings(g[need], ex, cached))
     g = pd.concat([g] + parts, axis=1)
     # last check for swapped lines: far from what both teams' other lines say, and much closer with the sign flipped
     swapped = ((g["spread_line"] - g["mkt"]).abs() - (-g["spread_line"] - g["mkt"]).abs()) > 10
@@ -193,8 +220,10 @@ def build_features(g: pd.DataFrame, cached: bool = True) -> pd.DataFrame:
         g[f"{k}_total"] = (g[f"{k}_home"] + g[f"{k}_away"]) * g["tempo"] / 100
     g = g.rename(columns={"tempo": "tempo_prior", "res": "res_prior", "res_total": "res_total_prior", "mkt": "mkt_prior",
                           "mkt_total": "mkt_total_prior"})
+    g["ros"], g["ros_mkt"] = g["ros"].fillna(g["res_prior"]), g["ros_mkt"].fillna(g["mkt_prior"])     # the first season
     early = np.clip((6 - g["week"]) / 5, 0, 1)          # preseason knowledge matters most in November
     g["eff_early"], g["mkt_early"] = g["eff_margin"] * early, g["mkt_prior"] * early
+    g["ros_early"], g["ros_mkt_early"] = g["ros"] * early, g["ros_mkt"] * early
     g["eff_total_early"] = (g["eff_total"] - g["mkt_total_prior"]) * early
     g["is_neutral"] = (g["location"] == "Neutral").astype(int)
     long = pd.concat([pd.DataFrame({"i": g.index, "side": s, "season": g["season"], "day": g["gameday"], "team": g[f"{s}_team"]})
