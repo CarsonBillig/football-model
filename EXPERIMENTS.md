@@ -36,3 +36,17 @@ Every idea tested, with the result and the decision, so nothing failed gets trie
 
 - College: skip picks in games where a team just changed quarterbacks (found after the fact at 49.2%;
   judge only on games after 2026-11-04, with the cached box scores)
+- College totals, the 3-point rule (written 2026-12-30; judge only on the 2027 regular season onward). When the model's
+  total is 3+ points from the opening total, take the model's side. Found by looking back, so the past record is not
+  proof: 2021-25 at the opener 625-507 (55.2%), the same games at the closing line 603-524 (53.5%). 2026 openers look
+  posted before the previous week's games (line moves follow last week's totals, correlation 0.32 vs about 0 before),
+  so 2026 at the opener is not counted. Paper trade. Pass = above 52.4% at the closing line on at least 150 bets, and
+  positive average CLV from the first line we log. The threshold stays at 3; an opener counts as bettable only if our
+  own snapshot shows it.
+- College totals: wind and cold (rule written 2026-12-30, before any weather was downloaded). Add the NFL model's two
+  weather inputs, unchanged: wind above 10 mph and degrees below 40F, averaged from an hour before kickoff to three hours
+  after; domes and missing = calm and mild. Source: Open-Meteo's historical archive. Past games only have the weather that
+  happened, which a gameday forecast roughly matches but an opening-line forecast does not, so grade at the closing line
+  only. Pass = all three: (1) model total error vs the closing total lower in both 2016-23 and 2024-26; (2) the site's
+  total picks at the closing line win no less often in 2016-23; (3) and more often in 2024-26. One version, no retuning.
+  Also reported, not part of the rule: the 3-point rule's record at the close with and without weather.
