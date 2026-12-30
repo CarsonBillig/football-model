@@ -1,6 +1,6 @@
 [
  {
-  "logged_at":"2026-12-30T17:25:45+00:00",
+  "logged_at":"2026-12-30T17:33:25+00:00",
   "season":2027,
   "week":9,
   "game_id":376240,
@@ -95,7 +95,7 @@
   "p_total_push":0.0
  },
  {
-  "logged_at":"2026-12-30T17:25:45+00:00",
+  "logged_at":"2026-12-30T17:33:25+00:00",
   "season":2027,
   "week":9,
   "game_id":373304,
@@ -190,7 +190,7 @@
   "p_total_push":0.0
  },
  {
-  "logged_at":"2026-12-30T17:25:45+00:00",
+  "logged_at":"2026-12-30T17:33:25+00:00",
   "season":2027,
   "week":9,
   "game_id":376239,
@@ -285,7 +285,7 @@
   "p_total_push":0.0
  },
  {
-  "logged_at":"2026-12-30T17:25:45+00:00",
+  "logged_at":"2026-12-30T17:33:25+00:00",
   "season":2027,
   "week":9,
   "game_id":376245,
@@ -380,7 +380,7 @@
   "p_total_push":0.0
  },
  {
-  "logged_at":"2026-12-30T17:25:45+00:00",
+  "logged_at":"2026-12-30T17:33:25+00:00",
   "season":2027,
   "week":9,
   "game_id":376246,
@@ -475,7 +475,7 @@
   "p_total_push":0.0
  },
  {
-  "logged_at":"2026-12-30T17:25:45+00:00",
+  "logged_at":"2026-12-30T17:33:25+00:00",
   "season":2027,
   "week":9,
   "game_id":376259,
@@ -570,7 +570,7 @@
   "p_total_push":0.0
  },
  {
-  "logged_at":"2026-12-30T17:25:45+00:00",
+  "logged_at":"2026-12-30T17:33:25+00:00",
   "season":2027,
   "week":9,
   "game_id":378309,
@@ -665,23 +665,23 @@
   "p_total_push":0.0
  },
  {
-  "logged_at":"2026-12-30T17:25:45+00:00",
+  "logged_at":"2026-12-30T17:33:25+00:00",
   "season":2027,
   "week":9,
   "game_id":376244,
   "kickoff":"2026-12-30 21:00:00+00:00",
   "away_team":"Oregon",
   "home_team":"Ohio State",
-  "proj_away":75.5594359027,
-  "proj_home":85.1911025418,
+  "proj_away":75.5374376038,
+  "proj_home":85.1691042429,
   "fair_margin":9.6316666391,
-  "fair_total":160.7505384444,
+  "fair_total":160.7065418467,
   "fair_spread":9.2804598359,
-  "fair_total_line":160.691571958,
+  "fair_total_line":160.6444846186,
   "fund_margin":9.5840594105,
   "fund_total":159.4742125941,
   "mkt_margin":9.6384834523,
-  "mkt_total":161.0660867242,
+  "mkt_total":161.0112127703,
   "p_home_win":0.8129868422,
   "p_home_win_raw":0.8083662296,
   "mkt_p_home_win":0.7965778869,
@@ -690,9 +690,9 @@
   "home_spread_odds":-106.0,
   "away_spread_odds":-114.0,
   "open_total":158.5,
-  "total_line":161.5,
-  "over_odds":-105.0,
-  "under_odds":-115.0,
+  "total_line":160.5,
+  "over_odds":-115.0,
+  "under_odds":-105.0,
   "home_ml":-481.0,
   "away_ml":373.0,
   "su_pick":"Ohio State",
@@ -705,11 +705,11 @@
   "ats_ev":-0.0446908422,
   "ats_stake":0.0,
   "value_ats":false,
-  "tot_pick":"UNDER",
-  "tot_prob":0.5186122188,
-  "tot_prob_np":0.5186122188,
+  "tot_pick":"OVER",
+  "tot_prob":0.5033263715,
+  "tot_prob_np":0.5033263715,
   "tot_odds":-115.0,
-  "tot_ev":-0.0304206344,
+  "tot_ev":-0.0589985228,
   "tot_stake":0.0,
   "value_tot":false,
   "ml_pick":"Ohio State",
@@ -729,10 +729,10 @@
   "mo_ats_line":9.5,
   "mo_ats_prob_np":0.5105719678,
   "mo_tot_pick":"UNDER",
-  "mo_tot_prob_np":0.5499370622,
+  "mo_tot_prob_np":0.5269943268,
   "mo_su_hit":0.8238107247,
   "mo_ats_hit":0.5055540975,
-  "mo_tot_hit":0.5149170849,
+  "mo_tot_hit":0.5065193412,
   "home_score":null,
   "away_score":null,
   "tv":"BTN",
@@ -756,11 +756,11 @@
   "matchup_stats":"[{\"group\": \"Offense\", \"label\": \"Points \/ game\", \"away\": \"83.6\", \"home\": \"82.9\", \"edge\": \"even\", \"ap\": 80, \"hp\": 78, \"dir\": true}, {\"group\": \"Offense\", \"label\": \"Points \/ 100 possessions\", \"away\": \"118.7\", \"home\": \"118.9\", \"edge\": \"even\", \"ap\": 79, \"hp\": 80, \"dir\": true}, {\"group\": \"Offense\", \"label\": \"Effective shooting %\", \"away\": \"55.8%\", \"home\": \"55.9%\", \"edge\": \"even\", \"ap\": 82, \"hp\": 83, \"dir\": true}, {\"group\": \"Offense\", \"label\": \"3-point %\", \"away\": \"34.3%\", \"home\": \"31.7%\", \"edge\": \"away\", \"ap\": 56, \"hp\": 23, \"dir\": true}, {\"group\": \"Offense\", \"label\": \"Free-throw %\", \"away\": \"70.8%\", \"home\": \"76.2%\", \"edge\": \"home\", \"ap\": 46, \"hp\": 89, \"dir\": true}, {\"group\": \"Offense\", \"label\": \"Turnovers \/ 100 possessions\", \"away\": \"15.5\", \"home\": \"15.2\", \"edge\": \"even\", \"ap\": 83, \"hp\": 86, \"dir\": false}, {\"group\": \"Offense\", \"label\": \"Offensive rebound %\", \"away\": \"36.2%\", \"home\": \"29.6%\", \"edge\": \"away\", \"ap\": 77, \"hp\": 20, \"dir\": true}, {\"group\": \"Defense\", \"label\": \"Points allowed \/ game\", \"away\": \"74.4\", \"home\": \"73.6\", \"edge\": \"even\", \"ap\": 37, \"hp\": 41, \"dir\": false}, {\"group\": \"Defense\", \"label\": \"Points allowed \/ 100 possessions\", \"away\": \"106.3\", \"home\": \"106.3\", \"edge\": \"even\", \"ap\": 35, \"hp\": 34, \"dir\": false}, {\"group\": \"Defense\", \"label\": \"Effective shooting % allowed\", \"away\": \"50.1%\", \"home\": \"52.2%\", \"edge\": \"away\", \"ap\": 45, \"hp\": 21, \"dir\": false}, {\"group\": \"Defense\", \"label\": \"Turnovers forced \/ 100 possessions\", \"away\": \"17.1\", \"home\": \"16.7\", \"edge\": \"even\", \"ap\": 32, \"hp\": 26, \"dir\": true}, {\"group\": \"Defense\", \"label\": \"Defensive rebound %\", \"away\": \"70.4%\", \"home\": \"75.3%\", \"edge\": \"home\", \"ap\": 54, \"hp\": 95, \"dir\": true}, {\"group\": \"Defense\", \"label\": \"Blocks \/ game\", \"away\": \"4.6\", \"home\": \"3.4\", \"edge\": \"away\", \"ap\": 85, \"hp\": 50, \"dir\": true}, {\"group\": \"Style\", \"label\": \"Pace (possessions \/ 40 min)\", \"away\": \"70.5\", \"home\": \"69.7\", \"edge\": \"\", \"ap\": 69, \"hp\": 63, \"dir\": null}, {\"group\": \"Style\", \"label\": \"Share of shots from three\", \"away\": \"30.9%\", \"home\": \"45.6%\", \"edge\": \"\", \"ap\": 3, \"hp\": 77, \"dir\": null}]",
   "p_home_cover":0.4910969907,
   "p_spread_push":0.0,
-  "p_over":0.4813877812,
+  "p_over":0.5033263715,
   "p_total_push":0.0
  },
  {
-  "logged_at":"2026-12-30T17:25:45+00:00",
+  "logged_at":"2026-12-30T17:33:25+00:00",
   "season":2027,
   "week":9,
   "game_id":376247,
@@ -855,7 +855,7 @@
   "p_total_push":0.0
  },
  {
-  "logged_at":"2026-12-30T17:25:45+00:00",
+  "logged_at":"2026-12-30T17:33:25+00:00",
   "season":2027,
   "week":9,
   "game_id":376252,
@@ -950,7 +950,7 @@
   "p_total_push":0.0
  },
  {
-  "logged_at":"2026-12-30T17:25:45+00:00",
+  "logged_at":"2026-12-30T17:33:25+00:00",
   "season":2027,
   "week":9,
   "game_id":376260,
@@ -1045,7 +1045,7 @@
   "p_total_push":0.0
  },
  {
-  "logged_at":"2026-12-30T17:25:45+00:00",
+  "logged_at":"2026-12-30T17:33:25+00:00",
   "season":2027,
   "week":9,
   "game_id":376241,
@@ -1140,7 +1140,7 @@
   "p_total_push":0.0
  },
  {
-  "logged_at":"2026-12-30T17:25:45+00:00",
+  "logged_at":"2026-12-30T17:33:25+00:00",
   "season":2027,
   "week":9,
   "game_id":373288,
@@ -1235,7 +1235,7 @@
   "p_total_push":0.0
  },
  {
-  "logged_at":"2026-12-30T17:25:45+00:00",
+  "logged_at":"2026-12-30T17:33:25+00:00",
   "season":2027,
   "week":9,
   "game_id":373303,
@@ -1330,7 +1330,7 @@
   "p_total_push":0.0
  },
  {
-  "logged_at":"2026-12-30T17:25:45+00:00",
+  "logged_at":"2026-12-30T17:33:25+00:00",
   "season":2027,
   "week":9,
   "game_id":373305,
@@ -1425,7 +1425,7 @@
   "p_total_push":0.0
  },
  {
-  "logged_at":"2026-12-30T17:25:45+00:00",
+  "logged_at":"2026-12-30T17:33:25+00:00",
   "season":2027,
   "week":9,
   "game_id":373306,
@@ -1520,7 +1520,7 @@
   "p_total_push":0.0
  },
  {
-  "logged_at":"2026-12-30T17:25:45+00:00",
+  "logged_at":"2026-12-30T17:33:25+00:00",
   "season":2027,
   "week":9,
   "game_id":376243,
@@ -1615,7 +1615,7 @@
   "p_total_push":0.0
  },
  {
-  "logged_at":"2026-12-30T17:25:45+00:00",
+  "logged_at":"2026-12-30T17:33:25+00:00",
   "season":2027,
   "week":9,
   "game_id":376251,
@@ -1710,7 +1710,7 @@
   "p_total_push":0.0
  },
  {
-  "logged_at":"2026-12-30T17:25:45+00:00",
+  "logged_at":"2026-12-30T17:33:25+00:00",
   "season":2027,
   "week":9,
   "game_id":376256,
@@ -1805,7 +1805,7 @@
   "p_total_push":0.0
  },
  {
-  "logged_at":"2026-12-30T17:25:45+00:00",
+  "logged_at":"2026-12-30T17:33:25+00:00",
   "season":2027,
   "week":9,
   "game_id":373307,
@@ -1900,7 +1900,7 @@
   "p_total_push":0.0
  },
  {
-  "logged_at":"2026-12-30T17:25:45+00:00",
+  "logged_at":"2026-12-30T17:33:25+00:00",
   "season":2027,
   "week":9,
   "game_id":376250,
@@ -1995,7 +1995,7 @@
   "p_total_push":0.0
  },
  {
-  "logged_at":"2026-12-30T17:25:45+00:00",
+  "logged_at":"2026-12-30T17:33:25+00:00",
   "season":2027,
   "week":9,
   "game_id":376254,
@@ -2090,7 +2090,7 @@
   "p_total_push":0.0
  },
  {
-  "logged_at":"2026-12-30T17:25:45+00:00",
+  "logged_at":"2026-12-30T17:33:25+00:00",
   "season":2027,
   "week":9,
   "game_id":376255,
@@ -2185,7 +2185,7 @@
   "p_total_push":0.0
  },
  {
-  "logged_at":"2026-12-30T17:25:45+00:00",
+  "logged_at":"2026-12-30T17:33:25+00:00",
   "season":2027,
   "week":9,
   "game_id":376264,
@@ -2280,7 +2280,7 @@
   "p_total_push":0.0
  },
  {
-  "logged_at":"2026-12-30T17:25:45+00:00",
+  "logged_at":"2026-12-30T17:33:25+00:00",
   "season":2027,
   "week":9,
   "game_id":376265,
@@ -2375,7 +2375,7 @@
   "p_total_push":0.0
  },
  {
-  "logged_at":"2026-12-30T17:25:45+00:00",
+  "logged_at":"2026-12-30T17:33:25+00:00",
   "season":2027,
   "week":9,
   "game_id":376266,
@@ -2470,7 +2470,7 @@
   "p_total_push":0.0
  },
  {
-  "logged_at":"2026-12-30T17:25:45+00:00",
+  "logged_at":"2026-12-30T17:33:25+00:00",
   "season":2027,
   "week":9,
   "game_id":378313,
@@ -2565,7 +2565,7 @@
   "p_total_push":0.0
  },
  {
-  "logged_at":"2026-12-30T17:25:45+00:00",
+  "logged_at":"2026-12-30T17:33:25+00:00",
   "season":2027,
   "week":9,
   "game_id":378314,
@@ -2660,30 +2660,30 @@
   "p_total_push":0.0
  },
  {
-  "logged_at":"2026-12-30T17:25:45+00:00",
+  "logged_at":"2026-12-30T17:33:25+00:00",
   "season":2027,
   "week":9,
   "game_id":378315,
   "kickoff":"2026-12-31 00:00:00+00:00",
   "away_team":"Rhode Island",
   "home_team":"Saint Joseph's",
-  "proj_away":67.7960188666,
-  "proj_home":74.868680198,
-  "fair_margin":7.0726613314,
+  "proj_away":68.0120995927,
+  "proj_home":74.652599472,
+  "fair_margin":6.6404998794,
   "fair_total":142.6646990647,
-  "fair_spread":7.0195223136,
+  "fair_spread":6.6256176002,
   "fair_total_line":142.3887275561,
   "fund_margin":9.3259235739,
   "fund_total":144.2166741611,
-  "mkt_margin":6.7500198309,
+  "mkt_margin":6.255977779,
   "mkt_total":142.2810015382,
-  "p_home_win":0.743689828,
-  "p_home_win_raw":0.7390570013,
+  "p_home_win":0.7307803947,
+  "p_home_win_raw":0.7261950842,
   "mkt_p_home_win":0.7093551317,
   "open_spread":6.5,
   "spread":6.5,
-  "home_spread_odds":-114.0,
-  "away_spread_odds":-106.0,
+  "home_spread_odds":-106.0,
+  "away_spread_odds":-114.0,
   "open_total":143.5,
   "total_line":141.5,
   "over_odds":-116.0,
@@ -2691,13 +2691,13 @@
   "home_ml":-284.0,
   "away_ml":230.0,
   "su_pick":"Saint Joseph's",
-  "su_prob":0.743689828,
+  "su_prob":0.7307803947,
   "ats_pick":"Saint Joseph's",
   "ats_line":-6.5,
-  "ats_odds":-114.0,
-  "ats_prob":0.5199724597,
-  "ats_prob_np":0.5199724597,
-  "ats_ev":-0.0239113476,
+  "ats_odds":-106.0,
+  "ats_prob":0.5048231729,
+  "ats_prob_np":0.5048231729,
+  "ats_ev":-0.0189285507,
   "ats_stake":0.0,
   "value_ats":false,
   "tot_pick":"OVER",
@@ -2709,8 +2709,8 @@
   "value_tot":false,
   "ml_pick":"Saint Joseph's",
   "ml_odds":-284.0,
-  "ml_prob":0.7268591144,
-  "ml_ev":-0.0172045777,
+  "ml_prob":0.7201931435,
+  "ml_ev":-0.0262177215,
   "ml_stake":0.0,
   "value_ml":false,
   "mo_proj_home":76.7712988675,
@@ -2749,13 +2749,13 @@
   "home_rank":null,
   "away_rank":null,
   "matchup_stats":"[{\"group\": \"Offense\", \"label\": \"Points \/ game\", \"away\": \"78.5\", \"home\": \"77.2\", \"edge\": \"even\", \"ap\": 57, \"hp\": 49, \"dir\": true}, {\"group\": \"Offense\", \"label\": \"Points \/ 100 possessions\", \"away\": \"116.7\", \"home\": \"108.3\", \"edge\": \"away\", \"ap\": 71, \"hp\": 37, \"dir\": true}, {\"group\": \"Offense\", \"label\": \"Effective shooting %\", \"away\": \"52.8%\", \"home\": \"50.1%\", \"edge\": \"away\", \"ap\": 54, \"hp\": 28, \"dir\": true}, {\"group\": \"Offense\", \"label\": \"3-point %\", \"away\": \"36.4%\", \"home\": \"31.5%\", \"edge\": \"away\", \"ap\": 80, \"hp\": 22, \"dir\": true}, {\"group\": \"Offense\", \"label\": \"Free-throw %\", \"away\": \"75.2%\", \"home\": \"63.0%\", \"edge\": \"away\", \"ap\": 85, \"hp\": 4, \"dir\": true}, {\"group\": \"Offense\", \"label\": \"Turnovers \/ 100 possessions\", \"away\": \"16.9\", \"home\": \"15.1\", \"edge\": \"home\", \"ap\": 60, \"hp\": 87, \"dir\": false}, {\"group\": \"Offense\", \"label\": \"Offensive rebound %\", \"away\": \"35.8%\", \"home\": \"31.5%\", \"edge\": \"away\", \"ap\": 75, \"hp\": 34, \"dir\": true}, {\"group\": \"Defense\", \"label\": \"Points allowed \/ game\", \"away\": \"67.8\", \"home\": \"64.0\", \"edge\": \"home\", \"ap\": 76, \"hp\": 92, \"dir\": false}, {\"group\": \"Defense\", \"label\": \"Points allowed \/ 100 possessions\", \"away\": \"101.0\", \"home\": \"90.1\", \"edge\": \"home\", \"ap\": 68, \"hp\": 98, \"dir\": false}, {\"group\": \"Defense\", \"label\": \"Effective shooting % allowed\", \"away\": \"46.5%\", \"home\": \"44.8%\", \"edge\": \"home\", \"ap\": 80, \"hp\": 92, \"dir\": false}, {\"group\": \"Defense\", \"label\": \"Turnovers forced \/ 100 possessions\", \"away\": \"17.0\", \"home\": \"25.5\", \"edge\": \"home\", \"ap\": 29, \"hp\": 98, \"dir\": true}, {\"group\": \"Defense\", \"label\": \"Defensive rebound %\", \"away\": \"70.2%\", \"home\": \"66.7%\", \"edge\": \"away\", \"ap\": 51, \"hp\": 22, \"dir\": true}, {\"group\": \"Defense\", \"label\": \"Blocks \/ game\", \"away\": \"3.4\", \"home\": \"6.5\", \"edge\": \"home\", \"ap\": 47, \"hp\": 99, \"dir\": true}, {\"group\": \"Style\", \"label\": \"Pace (possessions \/ 40 min)\", \"away\": \"66.7\", \"home\": \"70.6\", \"edge\": \"\", \"ap\": 19, \"hp\": 70, \"dir\": null}, {\"group\": \"Style\", \"label\": \"Share of shots from three\", \"away\": \"43.2%\", \"home\": \"38.2%\", \"edge\": \"\", \"ap\": 64, \"hp\": 31, \"dir\": null}]",
-  "p_home_cover":0.5199724597,
+  "p_home_cover":0.5048231729,
   "p_spread_push":0.0,
   "p_over":0.5208004605,
   "p_total_push":0.0
  },
  {
-  "logged_at":"2026-12-30T17:25:45+00:00",
+  "logged_at":"2026-12-30T17:33:25+00:00",
   "season":2027,
   "week":9,
   "game_id":378316,
@@ -2850,7 +2850,7 @@
   "p_total_push":0.0
  },
  {
-  "logged_at":"2026-12-30T17:25:45+00:00",
+  "logged_at":"2026-12-30T17:33:25+00:00",
   "season":2027,
   "week":9,
   "game_id":378318,
@@ -2945,7 +2945,7 @@
   "p_total_push":0.0
  },
  {
-  "logged_at":"2026-12-30T17:25:45+00:00",
+  "logged_at":"2026-12-30T17:33:25+00:00",
   "season":2027,
   "week":9,
   "game_id":376258,
@@ -3040,7 +3040,7 @@
   "p_total_push":0.0
  },
  {
-  "logged_at":"2026-12-30T17:25:45+00:00",
+  "logged_at":"2026-12-30T17:33:25+00:00",
   "season":2027,
   "week":9,
   "game_id":378311,
@@ -3135,7 +3135,7 @@
   "p_total_push":0.0
  },
  {
-  "logged_at":"2026-12-30T17:25:45+00:00",
+  "logged_at":"2026-12-30T17:33:25+00:00",
   "season":2027,
   "week":9,
   "game_id":376242,
@@ -3230,7 +3230,7 @@
   "p_total_push":0.0
  },
  {
-  "logged_at":"2026-12-30T17:25:45+00:00",
+  "logged_at":"2026-12-30T17:33:25+00:00",
   "season":2027,
   "week":9,
   "game_id":376249,
@@ -3325,7 +3325,7 @@
   "p_total_push":0.0
  },
  {
-  "logged_at":"2026-12-30T17:25:45+00:00",
+  "logged_at":"2026-12-30T17:33:25+00:00",
   "season":2027,
   "week":9,
   "game_id":376253,
@@ -3420,23 +3420,23 @@
   "p_total_push":0.0
  },
  {
-  "logged_at":"2026-12-30T17:25:45+00:00",
+  "logged_at":"2026-12-30T17:33:25+00:00",
   "season":2027,
   "week":9,
   "game_id":376257,
   "kickoff":"2026-12-31 01:00:00+00:00",
   "away_team":"Louisville",
   "home_team":"Virginia Tech",
-  "proj_away":74.0068334188,
-  "proj_home":73.3603174694,
+  "proj_away":74.1167796595,
+  "proj_home":73.4702637101,
   "fair_margin":-0.6465159494,
-  "fair_total":147.3671508882,
+  "fair_total":147.5870433697,
   "fair_spread":-1.2813759189,
-  "fair_total_line":146.9333116291,
+  "fair_total_line":147.1451476517,
   "fund_margin":-0.6563371644,
   "fund_total":149.1881698736,
   "mkt_margin":-0.6451096632,
-  "mkt_total":146.9169371688,
+  "mkt_total":147.1911940544,
   "p_home_win":0.4784465843,
   "p_home_win_raw":0.476642025,
   "mkt_p_home_win":0.4773218143,
@@ -3446,8 +3446,8 @@
   "away_spread_odds":-107.0,
   "open_total":147.5,
   "total_line":146.5,
-  "over_odds":-110.0,
-  "under_odds":-110.0,
+  "over_odds":-113.0,
+  "under_odds":-107.0,
   "home_ml":100.0,
   "away_ml":-121.0,
   "su_pick":"Louisville",
@@ -3461,10 +3461,10 @@
   "ats_stake":0.0,
   "value_ats":false,
   "tot_pick":"OVER",
-  "tot_prob":0.5106647747,
-  "tot_prob_np":0.5106647747,
-  "tot_odds":-110.0,
-  "tot_ev":-0.025094521,
+  "tot_prob":0.5158747503,
+  "tot_prob_np":0.5158747503,
+  "tot_odds":-113.0,
+  "tot_ev":-0.0275989219,
   "tot_stake":0.0,
   "value_tot":false,
   "ml_pick":"Virginia Tech",
@@ -3511,11 +3511,11 @@
   "matchup_stats":"[{\"group\": \"Offense\", \"label\": \"Points \/ game\", \"away\": \"79.6\", \"home\": \"79.1\", \"edge\": \"even\", \"ap\": 62, \"hp\": 60, \"dir\": true}, {\"group\": \"Offense\", \"label\": \"Points \/ 100 possessions\", \"away\": \"115.0\", \"home\": \"118.6\", \"edge\": \"home\", \"ap\": 66, \"hp\": 79, \"dir\": true}, {\"group\": \"Offense\", \"label\": \"Effective shooting %\", \"away\": \"53.5%\", \"home\": \"53.9%\", \"edge\": \"even\", \"ap\": 62, \"hp\": 66, \"dir\": true}, {\"group\": \"Offense\", \"label\": \"3-point %\", \"away\": \"32.4%\", \"home\": \"38.5%\", \"edge\": \"home\", \"ap\": 32, \"hp\": 94, \"dir\": true}, {\"group\": \"Offense\", \"label\": \"Free-throw %\", \"away\": \"67.5%\", \"home\": \"71.8%\", \"edge\": \"home\", \"ap\": 22, \"hp\": 55, \"dir\": true}, {\"group\": \"Offense\", \"label\": \"Turnovers \/ 100 possessions\", \"away\": \"18.2\", \"home\": \"16.4\", \"edge\": \"home\", \"ap\": 35, \"hp\": 71, \"dir\": false}, {\"group\": \"Offense\", \"label\": \"Offensive rebound %\", \"away\": \"38.2%\", \"home\": \"38.5%\", \"edge\": \"even\", \"ap\": 86, \"hp\": 88, \"dir\": true}, {\"group\": \"Defense\", \"label\": \"Points allowed \/ game\", \"away\": \"71.5\", \"home\": \"65.0\", \"edge\": \"home\", \"ap\": 55, \"hp\": 90, \"dir\": false}, {\"group\": \"Defense\", \"label\": \"Points allowed \/ 100 possessions\", \"away\": \"104.0\", \"home\": \"97.4\", \"edge\": \"home\", \"ap\": 49, \"hp\": 82, \"dir\": false}, {\"group\": \"Defense\", \"label\": \"Effective shooting % allowed\", \"away\": \"49.4%\", \"home\": \"50.8%\", \"edge\": \"away\", \"ap\": 52, \"hp\": 36, \"dir\": false}, {\"group\": \"Defense\", \"label\": \"Turnovers forced \/ 100 possessions\", \"away\": \"16.5\", \"home\": \"24.4\", \"edge\": \"home\", \"ap\": 24, \"hp\": 97, \"dir\": true}, {\"group\": \"Defense\", \"label\": \"Defensive rebound %\", \"away\": \"72.1%\", \"home\": \"71.5%\", \"edge\": \"even\", \"ap\": 75, \"hp\": 66, \"dir\": true}, {\"group\": \"Defense\", \"label\": \"Blocks \/ game\", \"away\": \"3.9\", \"home\": \"3.0\", \"edge\": \"away\", \"ap\": 67, \"hp\": 34, \"dir\": true}, {\"group\": \"Style\", \"label\": \"Pace (possessions \/ 40 min)\", \"away\": \"69.2\", \"home\": \"66.7\", \"edge\": \"\", \"ap\": 54, \"hp\": 20, \"dir\": null}, {\"group\": \"Style\", \"label\": \"Share of shots from three\", \"away\": \"45.5%\", \"home\": \"42.1%\", \"edge\": \"\", \"ap\": 76, \"hp\": 58, \"dir\": null}]",
   "p_home_cover":0.5064454436,
   "p_spread_push":0.0,
-  "p_over":0.5106647747,
+  "p_over":0.5158747503,
   "p_total_push":0.0
  },
  {
-  "logged_at":"2026-12-30T17:25:45+00:00",
+  "logged_at":"2026-12-30T17:33:25+00:00",
   "season":2027,
   "week":9,
   "game_id":378308,
@@ -3610,7 +3610,7 @@
   "p_total_push":0.0
  },
  {
-  "logged_at":"2026-12-30T17:25:45+00:00",
+  "logged_at":"2026-12-30T17:33:25+00:00",
   "season":2027,
   "week":9,
   "game_id":378312,
@@ -3705,7 +3705,7 @@
   "p_total_push":0.0
  },
  {
-  "logged_at":"2026-12-30T17:25:45+00:00",
+  "logged_at":"2026-12-30T17:33:25+00:00",
   "season":2027,
   "week":9,
   "game_id":378317,
@@ -3800,7 +3800,7 @@
   "p_total_push":0.0
  },
  {
-  "logged_at":"2026-12-30T17:25:45+00:00",
+  "logged_at":"2026-12-30T17:33:25+00:00",
   "season":2027,
   "week":9,
   "game_id":373308,
@@ -3895,30 +3895,30 @@
   "p_total_push":0.0
  },
  {
-  "logged_at":"2026-12-30T17:25:45+00:00",
+  "logged_at":"2026-12-30T17:33:25+00:00",
   "season":2027,
   "week":9,
   "game_id":373309,
   "kickoff":"2026-12-31 02:00:00+00:00",
   "away_team":"Lindenwood",
   "home_team":"SIU Edwardsville",
-  "proj_away":66.7494389989,
-  "proj_home":71.9695017703,
-  "fair_margin":5.2200627714,
+  "proj_away":66.6560925241,
+  "proj_home":72.0628482452,
+  "fair_margin":5.4067557211,
   "fair_total":138.7189407693,
-  "fair_spread":5.3387470902,
+  "fair_spread":5.4975778154,
   "fair_total_line":138.5836409838,
   "fund_margin":2.6062095401,
   "fund_total":139.0802882127,
-  "mkt_margin":5.5943367963,
+  "mkt_margin":5.8077620509,
   "mkt_total":138.6296042067,
-  "p_home_win":0.686149456,
-  "p_home_win_raw":0.6818263099,
+  "p_home_win":0.6921968804,
+  "p_home_win_raw":0.6878300305,
   "mkt_p_home_win":0.687069057,
   "open_spread":6.5,
   "spread":5.5,
-  "home_spread_odds":-113.0,
-  "away_spread_odds":-107.0,
+  "home_spread_odds":-117.0,
+  "away_spread_odds":-104.0,
   "open_total":139.5,
   "total_line":138.5,
   "over_odds":-110.0,
@@ -3926,13 +3926,13 @@
   "home_ml":-254.0,
   "away_ml":206.0,
   "su_pick":"SIU Edwardsville",
-  "su_prob":0.686149456,
+  "su_prob":0.6921968804,
   "ats_pick":"Lindenwood",
   "ats_line":5.5,
-  "ats_odds":-107.0,
-  "ats_prob":0.5066658102,
-  "ats_prob_np":0.5066658102,
-  "ats_ev":-0.019814741,
+  "ats_odds":-104.0,
+  "ats_prob":0.5001001054,
+  "ats_prob_np":0.5001001054,
+  "ats_ev":-0.0190344087,
   "ats_stake":0.0,
   "value_ats":false,
   "tot_pick":"OVER",
@@ -3942,10 +3942,10 @@
   "tot_ev":-0.0415039738,
   "tot_stake":0.0,
   "value_tot":false,
-  "ml_pick":"Lindenwood",
-  "ml_odds":206.0,
-  "ml_prob":0.3133905602,
-  "ml_ev":-0.0410248858,
+  "ml_pick":"SIU Edwardsville",
+  "ml_odds":-254.0,
+  "ml_prob":0.689638793,
+  "ml_ev":-0.0388498712,
   "ml_stake":0.0,
   "value_ml":false,
   "mo_proj_home":70.8432488764,
@@ -3984,13 +3984,13 @@
   "home_rank":null,
   "away_rank":null,
   "matchup_stats":"[{\"group\": \"Offense\", \"label\": \"Points \/ game\", \"away\": \"78.6\", \"home\": \"71.3\", \"edge\": \"away\", \"ap\": 57, \"hp\": 19, \"dir\": true}, {\"group\": \"Offense\", \"label\": \"Points \/ 100 possessions\", \"away\": \"108.6\", \"home\": \"103.1\", \"edge\": \"away\", \"ap\": 39, \"hp\": 18, \"dir\": true}, {\"group\": \"Offense\", \"label\": \"Effective shooting %\", \"away\": \"53.5%\", \"home\": \"51.0%\", \"edge\": \"away\", \"ap\": 61, \"hp\": 34, \"dir\": true}, {\"group\": \"Offense\", \"label\": \"3-point %\", \"away\": \"33.1%\", \"home\": \"31.0%\", \"edge\": \"away\", \"ap\": 43, \"hp\": 19, \"dir\": true}, {\"group\": \"Offense\", \"label\": \"Free-throw %\", \"away\": \"62.1%\", \"home\": \"69.1%\", \"edge\": \"home\", \"ap\": 3, \"hp\": 32, \"dir\": true}, {\"group\": \"Offense\", \"label\": \"Turnovers \/ 100 possessions\", \"away\": \"19.5\", \"home\": \"19.4\", \"edge\": \"even\", \"ap\": 20, \"hp\": 21, \"dir\": false}, {\"group\": \"Offense\", \"label\": \"Offensive rebound %\", \"away\": \"37.3%\", \"home\": \"31.3%\", \"edge\": \"away\", \"ap\": 83, \"hp\": 32, \"dir\": true}, {\"group\": \"Defense\", \"label\": \"Points allowed \/ game\", \"away\": \"69.7\", \"home\": \"65.9\", \"edge\": \"home\", \"ap\": 67, \"hp\": 85, \"dir\": false}, {\"group\": \"Defense\", \"label\": \"Points allowed \/ 100 possessions\", \"away\": \"96.1\", \"home\": \"95.2\", \"edge\": \"even\", \"ap\": 85, \"hp\": 88, \"dir\": false}, {\"group\": \"Defense\", \"label\": \"Effective shooting % allowed\", \"away\": \"44.0%\", \"home\": \"46.9%\", \"edge\": \"away\", \"ap\": 97, \"hp\": 78, \"dir\": false}, {\"group\": \"Defense\", \"label\": \"Turnovers forced \/ 100 possessions\", \"away\": \"17.5\", \"home\": \"21.5\", \"edge\": \"home\", \"ap\": 36, \"hp\": 88, \"dir\": true}, {\"group\": \"Defense\", \"label\": \"Defensive rebound %\", \"away\": \"73.2%\", \"home\": \"71.6%\", \"edge\": \"away\", \"ap\": 85, \"hp\": 67, \"dir\": true}, {\"group\": \"Defense\", \"label\": \"Blocks \/ game\", \"away\": \"5.2\", \"home\": \"4.4\", \"edge\": \"away\", \"ap\": 92, \"hp\": 81, \"dir\": true}, {\"group\": \"Style\", \"label\": \"Pace (possessions \/ 40 min)\", \"away\": \"71.8\", \"home\": \"68.1\", \"edge\": \"\", \"ap\": 82, \"hp\": 36, \"dir\": null}, {\"group\": \"Style\", \"label\": \"Share of shots from three\", \"away\": \"35.4%\", \"home\": \"36.0%\", \"edge\": \"\", \"ap\": 17, \"hp\": 21, \"dir\": null}]",
-  "p_home_cover":0.4933341898,
+  "p_home_cover":0.4998998946,
   "p_spread_push":0.0,
   "p_over":0.502069347,
   "p_total_push":0.0
  },
  {
-  "logged_at":"2026-12-30T17:25:45+00:00",
+  "logged_at":"2026-12-30T17:33:25+00:00",
   "season":2027,
   "week":9,
   "game_id":378310,
