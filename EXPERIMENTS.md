@@ -46,3 +46,12 @@ Every idea tested, with the result and the decision, so nothing failed gets trie
   so 2026 at the opener is not counted. Paper trade. Pass = above 52.4% at the closing line on at least 150 bets, and
   positive average CLV from the first line we log. The threshold stays at 3; an opener counts as bettable only if our
   own snapshot shows it.
+- College basketball: who is on the roster (rule written 2026-12-30, before testing). Why: model error vs the line in
+  November grew from +0.38 pts (2022-23) to +0.85 (2026-27) while the share of last season's minutes that returned fell
+  from 60% to 26%. Idea: a preseason strength for each team from last season's rating, returning players, transfers
+  (valued by minutes, win shares and their old team's level) and recruits, fitted only on earlier seasons, used as the
+  starting point of a results rating and of a market rating. Pick the version and settings on 2016-2021 only. Then one
+  run on 2022 to Dec 29, 2026. Ship only if, in both periods, (a) the model's own spread error in November-December is
+  lower (paired t above 2 in the later period), (b) the site's market-adjusted spread picks win no less often than now on
+  the same games, and (c) the published number's error is not higher. The later seasons were already used once for the
+  first version, so even a pass does not switch bets on: only picks logged live from the change on can do that.
