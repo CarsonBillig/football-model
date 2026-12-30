@@ -55,3 +55,6 @@ Every idea tested, with the result and the decision, so nothing failed gets trie
   lower (paired t above 2 in the later period), (b) the site's market-adjusted spread picks win no less often than now on
   the same games, and (c) the published number's error is not higher. The later seasons were already used once for the
   first version, so even a pass does not switch bets on: only picks logged live from the change on can do that.
+  Chosen on 2016-2021, before the later seasons were run: both roster ratings added to the current inputs (start worth 7
+  games with a 120-day half-life for results, 0.7 games and 15 days for spreads). There the error vs the line went from
+  +0.318 to +0.091 pts in November-December and +0.173 to +0.082 overall; site picks 50.8% to 51.4%.
