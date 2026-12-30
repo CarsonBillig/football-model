@@ -31,6 +31,7 @@ Every idea tested, with the result and the decision, so nothing failed gets trie
 | 2026-12-14 | Is the live weekly pipeline broken? (live vs backtest predictions for the same 2026 college games) | weeks 5-9, 291 games: model margins correlate 0.993, average gap 1.0 pt; live picks 140-143 (49.5%) vs backtest 146-140 (51.0%) on the same games | no bug: the gap is the model |
 | 2026-12-14 | NFL: skip weeks 17-18 (teams resting starters)? | backtest site picks 60-46 (56.6%) in 2018-22, 49-47 (51.0%) in 2023-25 | no skip needed |
 | 2026-12-15 | College: post picks for bowls and the playoff? (preset rule: error vs Vegas within 0.5 pts of the regular-season gap in both periods, spread picks at least 50%) | 400 bowls: spread 204-191 (51.6%), winners 64.8% (75.9% in the regular season), totals 198-200. Error vs Vegas +1.13 vs +0.73 regular (2016-23, passes), +1.59 vs +0.60 (2024-25, 92 games, fails); spread 45-45 in 2024-25 | not shipped as regular picks; at the user's request shown on the site labeled "not tested well enough to bet", no value bets, own record in output/cfb/bowl_ledger.csv |
+| 2026-12-30 | College totals: wind above 10 mph and degrees below 40F (the NFL's two inputs; Open-Meteo history for 10,421 outdoor games). Preset rule: error lower in both periods, and site total picks no worse in 2016-23 and better in 2024-26 | 2016-23: error vs Vegas +0.253 -> +0.216, site picks 3056-3102 (49.6%) -> 3106-3052 (50.4%). 2024-26: error +0.190 -> +0.194, picks 1336-1290 (50.9%) -> 1330-1296 (50.6%). The 3-point rule at the close, 2021-25: 603-524 (53.5%) -> 632-543 (53.8%) | not shipped (fails 2024-26). Caveat: the archive's wind runs about 1 mph lighter from 2024, so its method may have changed; a retest needs one consistent source and 2027 games. Cached in cache/cfb/weather_history.parquet |
 
 ## Queued
 
@@ -43,10 +44,8 @@ Every idea tested, with the result and the decision, so nothing failed gets trie
   so 2026 at the opener is not counted. Paper trade. Pass = above 52.4% at the closing line on at least 150 bets, and
   positive average CLV from the first line we log. The threshold stays at 3; an opener counts as bettable only if our
   own snapshot shows it.
-- College totals: wind and cold (rule written 2026-12-30, before any weather was downloaded). Add the NFL model's two
-  weather inputs, unchanged: wind above 10 mph and degrees below 40F, averaged from an hour before kickoff to three hours
-  after; domes and missing = calm and mild. Source: Open-Meteo's historical archive. Past games only have the weather that
-  happened, which a gameday forecast roughly matches but an opening-line forecast does not, so grade at the closing line
-  only. Pass = all three: (1) model total error vs the closing total lower in both 2016-23 and 2024-26; (2) the site's
-  total picks at the closing line win no less often in 2016-23; (3) and more often in 2024-26. One version, no retuning.
-  Also reported, not part of the rule: the 3-point rule's record at the close with and without weather.
+- College basketball, first version (rule written 2026-12-30, before any backtest). Seasons are named by the year they
+  end. Walk-forward, closing lines, one pick per game. Settings are chosen on 2016-2021 only; 2022-2026 is the holdout
+  and is run once with those settings; 2026-27 to date is reported separately. Value bets are switched on only if, on
+  the holdout, (1) the published number is no worse than the closing line and (2) the site's spread or total picks win
+  more than 52.4%, each market judged on its own. Otherwise the tab says "not tested well enough to bet" and flags nothing.
