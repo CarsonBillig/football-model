@@ -450,7 +450,7 @@
   },
   "training_games": 79769,
   "trained_through": "Dec 30, 2026",
-  "trained_at": "2026-12-30T23:48:05+00:00",
+  "trained_at": "2026-12-30T23:55:04+00:00",
   "verdict": "College basketball backtest 2016-2027: winners 73.3%, spread 28624-27106 (51.4%), totals 28514-27451 (50.9%). Model-vs-closing-line information: margin t=11.0, total t=8.7.",
   "rule": {
     "ats": {
