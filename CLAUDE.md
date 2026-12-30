@@ -47,7 +47,8 @@ Every change, test and answer is judged by that.
 - **College basketball (same folder):** `cbb_data.py` (CollegeBasketballData.com, same key and monthly quota as college
   football), `cbb_model.py` (ratings and backtest), `cbb_roster.py`
   (preseason strength from rosters, transfers and recruits), `cbb_pipeline.py` (one day of games per run; books post these lines
-  on game day). The weekly run includes it; `update_model.py --cbb-only` runs it alone. Pick history:
+  on game day). The weekly run includes it; `update_model.py --cbb-only` runs it alone. Two Windows tasks run
+  `basketball_task.py` at 11 AM and 5 PM (a second one finishes an update that was cut off). Pick history:
   `output/cbb/ledger.csv`.
 - **`../nhl_model`:** NHL. Daily run: `run_daily.bat` -> `nhl_predict.py`. Backtest: `nhl_backtest.py`.
 
