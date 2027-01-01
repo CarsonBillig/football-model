@@ -1,17 +1,17 @@
 homeTeam,awayTeam,predicted,side,sideLine,homeScore,awayScore,margin,atsWin,valueBet,winnerPick,winnerProb,winnerResult,totalPick,totalResult,modelOnlyPredicted,modelOnlySide,modelOnlyLine,modelOnlyAtsWin,mlConfidence,spreadConfidence,totalConfidence,modelOnlyMlTested,modelOnlySpreadTested,modelOnlyTotalTested,closingLineValue,kickoff
-Cincinnati Bengals,Baltimore Ravens,11.25,Baltimore Ravens,10.5,,,,,,Cincinnati Bengals,82.5,,Over 51.5,,6.72,Baltimore Ravens,10.5,,82.5,51.0,51.2,81.9,51.3,51.9,,2027-01-01 01:15:00+00:00
-Jacksonville Jaguars,Washington Commanders,7.63,Jacksonville Jaguars,-6.5,,,,,,Jacksonville Jaguars,73.2,,Over 43.5,,8.77,Jacksonville Jaguars,-6.5,,73.2,50.4,50.3,72.6,51.3,49.6,,2027-01-02 21:30:00+00:00
-Los Angeles Chargers,Kansas City Chiefs,-8.85,Los Angeles Chargers,7.5,,,,,,Kansas City Chiefs,78.8,,Under 43.5,,-8.71,Los Angeles Chargers,7.5,,78.8,50.8,50.9,77.5,50.2,49.8,,2027-01-03 01:00:00+00:00
-Miami Dolphins,Buffalo Bills,-15.53,Buffalo Bills,-15.5,,,,,,Buffalo Bills,91.4,,Over 43.5,,-16.36,Buffalo Bills,-15.5,,91.4,51.0,50.3,88.6,51.3,49.9,,2027-01-03 18:00:00+00:00
-Cleveland Browns,Indianapolis Colts,5.39,Cleveland Browns,-4.5,,,,,,Cleveland Browns,66.5,,Over 40.5,,4.59,Indianapolis Colts,4.5,,66.5,50.1,51.2,68.2,50.5,49.8,,2027-01-03 18:00:00+00:00
-Tampa Bay Buccaneers,Los Angeles Rams,-4.8,Los Angeles Rams,-3.5,,,,,,Los Angeles Rams,67.4,,Under 40.5,,-2.9,Tampa Bay Buccaneers,3.5,,67.4,51.1,51.1,64.0,51.3,49.9,,2027-01-03 18:00:00+00:00
-New York Jets,Minnesota Vikings,-4.47,New York Jets,4.5,,,,,,Minnesota Vikings,66.4,,Under 38.5,,-2.37,New York Jets,4.5,,66.4,52.7,50.8,64.8,51.3,49.9,,2027-01-03 18:00:00+00:00
-Atlanta Falcons,New Orleans Saints,-2.66,Atlanta Falcons,3.0,,,,,,New Orleans Saints,60.6,,Over 44.5,,-0.13,Atlanta Falcons,3.0,,60.6,51.7,51.0,59.5,51.3,49.8,,2027-01-03 18:00:00+00:00
-Dallas Cowboys,New York Giants,2.87,New York Giants,3.0,,,,,,Dallas Cowboys,58.3,,Under 53.5,,4.55,Dallas Cowboys,-3.0,,58.3,51.0,50.1,59.4,51.3,49.9,,2027-01-03 18:00:00+00:00
-Tennessee Titans,Pittsburgh Steelers,-2.06,Pittsburgh Steelers,-2.5,,,,,,Pittsburgh Steelers,58.6,,Under 38.5,,-3.25,Pittsburgh Steelers,-2.5,,58.6,50.4,50.8,55.0,51.3,49.8,,2027-01-03 18:00:00+00:00
-Carolina Panthers,Seattle Seahawks,-4.13,Carolina Panthers,3.5,,,,,,Seattle Seahawks,65.3,,Under 45.5,,-4.34,Carolina Panthers,3.5,,65.3,50.9,50.1,62.2,50.2,49.8,,2027-01-03 18:00:00+00:00
-Arizona Cardinals,Las Vegas Raiders,-6.08,Arizona Cardinals,5.5,,,,,,Las Vegas Raiders,71.3,,Under 46.5,,-2.27,Arizona Cardinals,5.5,,71.3,50.3,50.0,70.9,51.3,49.8,,2027-01-03 21:05:00+00:00
-Chicago Bears,Detroit Lions,5.93,Detroit Lions,5.5,,,,,,Chicago Bears,68.2,,Over 49.5,,2.05,Detroit Lions,5.5,,68.2,50.8,50.1,68.0,51.3,49.6,,2027-01-03 21:25:00+00:00
-San Francisco 49ers,Philadelphia Eagles,16.37,San Francisco 49ers,-16.5,,,,,,San Francisco 49ers,91.6,,Over 40.5,,13.2,Philadelphia Eagles,16.5,,91.6,51.1,50.1,91.5,51.3,52.0,,2027-01-03 21:25:00+00:00
-New England Patriots,Denver Broncos,-2.46,Denver Broncos,-2.5,,,,,,Denver Broncos,59.9,,Over 38.5,,-4.19,Denver Broncos,-2.5,,59.9,51.6,50.0,56.8,51.3,49.8,,2027-01-04 01:20:00+00:00
-Green Bay Packers,Houston Texans,4.06,Houston Texans,3.5,,,,,,Green Bay Packers,62.2,,Under 41.5,,1.45,Houston Texans,3.5,,62.2,51.1,50.1,61.9,51.3,49.7,,2027-01-05 01:15:00+00:00
+Cincinnati Bengals,Baltimore Ravens,11.25,Baltimore Ravens,10.5,37.0,30.0,7.0,Win,,Cincinnati Bengals,82.5,Win,Over 51.5,Win,6.72,Baltimore Ravens,10.5,Win,82.5,51.0,51.2,81.9,51.3,51.9,-0.0,2027-01-01 01:15:00+00:00
+Jacksonville Jaguars,Washington Commanders,7.67,Jacksonville Jaguars,-6.5,,,,,,Jacksonville Jaguars,73.4,,Under 43.5,,9.4,Jacksonville Jaguars,-6.5,,73.4,50.5,50.5,71.8,51.3,49.7,,2027-01-02 21:30:00+00:00
+Los Angeles Chargers,Kansas City Chiefs,-8.64,Los Angeles Chargers,7.5,,,,,,Kansas City Chiefs,78.3,,Over 43.5,,-8.84,Los Angeles Chargers,7.5,,78.3,51.5,52.7,77.7,50.2,49.7,,2027-01-03 01:00:00+00:00
+Miami Dolphins,Buffalo Bills,-15.78,Miami Dolphins,16.5,,,,,,Buffalo Bills,91.8,,Under 44.5,,-16.36,Buffalo Bills,-16.5,,91.8,50.8,51.0,91.4,50.2,49.8,,2027-01-03 18:00:00+00:00
+Cleveland Browns,Indianapolis Colts,7.26,Indianapolis Colts,6.5,,,,,,Cleveland Browns,72.2,,Over 41.5,,4.59,Indianapolis Colts,6.5,,72.2,50.7,50.1,73.4,51.3,49.9,,2027-01-03 18:00:00+00:00
+Tampa Bay Buccaneers,Los Angeles Rams,-4.79,Los Angeles Rams,-3.5,,,,,,Los Angeles Rams,67.4,,Under 40.5,,-2.9,Tampa Bay Buccaneers,3.5,,67.4,51.1,51.1,64.4,51.3,49.9,,2027-01-03 18:00:00+00:00
+New York Jets,Minnesota Vikings,-4.66,Minnesota Vikings,-3.5,,,,,,Minnesota Vikings,67.0,,Under 38.5,,-2.37,New York Jets,3.5,,67.0,50.7,50.8,64.0,51.3,49.8,,2027-01-03 18:00:00+00:00
+Atlanta Falcons,New Orleans Saints,-1.43,Atlanta Falcons,2.5,,,,,,New Orleans Saints,56.4,,Under 45.5,,-0.13,Atlanta Falcons,2.5,,56.4,51.5,50.8,55.1,51.3,49.9,,2027-01-03 18:00:00+00:00
+Dallas Cowboys,New York Giants,3.06,New York Giants,3.0,,,,,,Dallas Cowboys,58.9,,Under 53.5,,4.55,Dallas Cowboys,-3.0,,58.9,50.4,50.5,59.4,51.3,49.9,,2027-01-03 18:00:00+00:00
+Tennessee Titans,Pittsburgh Steelers,-2.56,Pittsburgh Steelers,-2.5,,,,,,Pittsburgh Steelers,60.3,,Under 38.5,,-3.25,Pittsburgh Steelers,-2.5,,60.3,51.9,50.8,56.9,51.3,49.8,,2027-01-03 18:00:00+00:00
+Carolina Panthers,Seattle Seahawks,-4.53,Seattle Seahawks,-3.5,,,,,,Seattle Seahawks,66.6,,Under 45.5,,-4.34,Carolina Panthers,3.5,,66.6,50.3,50.1,63.0,50.2,49.8,,2027-01-03 18:00:00+00:00
+Arizona Cardinals,Las Vegas Raiders,-5.42,Las Vegas Raiders,-4.5,,,,,,Las Vegas Raiders,69.3,,Over 46.5,,-2.27,Arizona Cardinals,4.5,,69.3,50.2,51.1,68.0,51.3,49.8,,2027-01-03 21:05:00+00:00
+Chicago Bears,Detroit Lions,6.41,Detroit Lions,6.0,,,,,,Chicago Bears,69.7,,Under 49.5,,2.05,Detroit Lions,6.0,,69.7,51.4,51.2,68.4,51.3,49.6,,2027-01-03 21:25:00+00:00
+San Francisco 49ers,Philadelphia Eagles,15.24,San Francisco 49ers,-15.5,,,,,,San Francisco 49ers,90.0,,Over 38.5,,13.2,Philadelphia Eagles,15.5,,90.0,50.0,50.9,90.0,51.3,52.4,,2027-01-03 21:25:00+00:00
+New England Patriots,Denver Broncos,-2.6,Denver Broncos,-2.5,,,,,,Denver Broncos,60.4,,Over 38.5,,-4.19,Denver Broncos,-2.5,,60.4,52.0,52.0,56.5,51.3,49.9,,2027-01-04 01:20:00+00:00
+Green Bay Packers,Houston Texans,4.05,Houston Texans,3.5,,,,,,Green Bay Packers,62.2,,Over 40.5,,1.45,Houston Texans,3.5,,62.2,51.1,51.5,61.9,51.3,49.9,,2027-01-05 01:15:00+00:00
